@@ -18,10 +18,10 @@
       <a class="author" href="https://kennyveloso.github.io/">Kenny Veloso</a>
       <nav aria-label="Main navigation">
         <a href="#prize-pool">Prize pool</a>
+        <a href="#character-trends">Character picks</a>
         <a href="#starting-side">Starting side</a>
         <a href="#comebacks">Big comebacks</a>
         <a href="#ti-comebacks">Championship comebacks</a>
-        <a href="#character-trends">Character picks</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">GitHub</a>
       </nav>
     </div>
@@ -30,7 +30,7 @@
     <header class="hero">
       <p class="eyebrow">Competitive esports <span aria-hidden="true">/</span> Jan 2016 – Sep 2026</p>
       <h1>Dota 2 Competitive Analysis</h1>
-      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. Track championship prize money, compare starting sides, and explore comebacks and the characters teams picked most.</p>
+      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. Track championship prize money, see which characters teams picked most, and compare starting-side win rates and comebacks.</p>
     </header>
     <section class="edition-section prize-section" id="prize-pool" aria-labelledby="prize-title">
       <div class="edition-layout">
@@ -66,133 +66,6 @@
       </div>
       <p class="note">Each amount links to its source. The 2016 figure comes from Guinness World Records. The remaining figures come from Valve.</p>
       <div class="source-links"><a href="data/international-editions.csv" download>Download the annual figures (CSV)</a></div>
-    </section>
-    <section class="annual" id="annual-trends" aria-label="Starting sides and comebacks by year">
-      <div class="annual-panels">
-        <section class="annual-panel" id="starting-side" aria-labelledby="side-title">
-          <div>
-            <h2 id="side-title">Did one starting side win more?</h2>
-            <p class="annual-stat">50.4% <span>won by Radiant</span></p>
-            <p class="annual-copy">Radiant and Dire are the two sides of the map. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
-          </div>
-          <figure>
-            <figcaption>Opening games won by Radiant</figcaption>
-            <div class="annual-plot" id="side-plot"></div>
-            <p class="annual-reading" id="side-reading">Radiant won 47.9% of openers in 2022 and 51.4% in 2025.</p>
-          </figure>
-          <div class="annual-tools">
-            <label class="band-control" id="trend-year-control" hidden>Year for both charts
-              <select id="trend-year"></select>
-            </label>
-            <span class="sr-only" role="status" id="annual-update"></span>
-            <p class="note">The 2026 sample ends on September 13. The dashed line marks an even split. The records show each team’s starting side. The coin-flip choice is unrecorded.</p>
-          </div>
-        </section>
-        <section class="annual-panel" id="comebacks" aria-labelledby="comeback-title">
-          <div>
-            <h2 id="comeback-title">How rare is a big comeback?</h2>
-            <p class="annual-stat">1 in 240 <span>games</span></p>
-            <p class="annual-copy">Gold buys equipment. In 835 of 200,737 games with complete gold records, the winner had been more than 20,000 gold behind at some point.</p>
-          </div>
-          <figure>
-            <figcaption>Comebacks per 1,000 games</figcaption>
-            <div class="annual-plot" id="comeback-plot"></div>
-            <p class="annual-reading" id="comeback-reading">Comebacks peaked at 5.6 per 1,000 games in 2023 and fell to 3.5 by 2025.</p>
-          </figure>
-        </section>
-      </div>
-      <p class="notice" id="annual-error" role="alert" hidden>The charts couldn’t load. <a href="data/annual-trends.csv">Open the yearly counts (CSV).</a></p>
-      <noscript><p class="note"><a href="data/annual-trends.csv">Read both yearly trends in the downloadable CSV.</a></p></noscript>
-      <details class="annual-detail" id="comeback-example">
-        <summary>Explore one comeback, minute by minute</summary>
-        <div class="annual-example">
-          <div>
-            <h3>Nigma Galaxy vs. Yakutou Brothers</h3>
-            <p>At The International 2025, Nigma led by 22,253 gold at minute 37. Yakutou pulled ahead by minute 45 and won the game.</p>
-            <p><a href="https://www.opendota.com/matches/8448290176/graphs">See the original match graph</a></p>
-          </div>
-          <figure>
-            <figcaption>Nigma’s gold lead, minute by minute</figcaption>
-            <p class="note">Above zero, Nigma led. Below zero, Yakutou led.</p>
-            <div class="annual-plot" id="example-plot"></div>
-            <div class="minute-control" id="example-control" hidden>
-              <label for="example-minute">Game minute</label>
-              <input id="example-minute" type="range" min="0" max="60" step="1" value="37">
-              <output id="example-reading" for="example-minute"></output>
-            </div>
-          </figure>
-        </div>
-      </details>
-      <details class="annual-detail" id="annual-counts">
-        <summary>See the counts for every year</summary>
-        <div class="annual-table" id="annual-table" hidden>
-          <table>
-            <caption class="sr-only">Yearly Radiant win rates in opening games and comeback rates per 1,000 games</caption>
-            <thead><tr><th scope="col">Year</th><th scope="col">Radiant wins / openers</th><th scope="col">Win rate</th><th scope="col">Comebacks / games</th><th scope="col">Per 1,000</th></tr></thead>
-            <tbody id="annual-rows"></tbody>
-          </table>
-        </div>
-        <p class="source-links"><a href="data/annual-trends.csv" download>Download annual results (CSV)</a></p>
-      </details>
-    </section>
-    <section class="edition-section" id="ti-comebacks" aria-labelledby="ti-title">
-      <div class="edition-layout">
-        <div class="edition-intro">
-          <h2 id="ti-title">Comebacks at The International</h2>
-          <p>The International is Dota 2’s world championship. How often did a team win after falling more than 20,000 gold behind?</p>
-          <!-- ti:comeback-summary -->
-          <p class="edition-stat">10 <span>confirmed comebacks</span></p>
-          <p>I could check the full gold history for <strong>1,706 of 1,726 games</strong>. The highest count was <strong>4 in 2026</strong>.</p>
-          <!-- /ti:comeback-summary -->
-        </div>
-        <div class="edition-table-wrap">
-          <table class="edition-table" id="ti-counts">
-            <caption>Championship games by year</caption>
-            <thead><tr><th scope="col">Year</th><th scope="col">Confirmed comebacks</th><th scope="col">Games checked / played</th></tr></thead>
-            <tbody>
-              <!-- ti:count-rows -->
-              <tr data-year="2016"><th scope="row">2016</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>157 / 159</td></tr>
-              <tr data-year="2017"><th scope="row">2017</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:25.00%"></span></span><span>1</span></span></td><td>184 / 191</td></tr>
-              <tr data-year="2018"><th scope="row">2018</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>190 / 195</td></tr>
-              <tr data-year="2019"><th scope="row">2019</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:50.00%"></span></span><span>2</span></span></td><td>189 / 193</td></tr>
-              <tr data-year="2020"><th scope="row">2020</th><td colspan="2" class="edition-gap"><a href="https://www.dota2.com/newsentry/2200515455800410421">Tournament postponed to 2021</a></td></tr>
-              <tr data-year="2021"><th scope="row">2021</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>194 / 194</td></tr>
-              <tr data-year="2022"><th scope="row">2022</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>231 / 231</td></tr>
-              <tr data-year="2023"><th scope="row">2023</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>149 / 150</td></tr>
-              <tr data-year="2024"><th scope="row">2024</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>121 / 122</td></tr>
-              <tr data-year="2025"><th scope="row">2025</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:75.00%"></span></span><span>3</span></span></td><td>144 / 144</td></tr>
-              <tr data-year="2026"><th scope="row">2026</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:100.00%"></span></span><span>4</span></span></td><td>147 / 147</td></tr>
-              <!-- /ti:count-rows -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <details class="annual-detail edition-detail" id="ti-games">
-        <summary>See the comeback games and their gold graphs</summary>
-        <table class="game-list">
-          <caption class="sr-only">Championship comeback winners, opponents and largest recorded deficits</caption>
-          <thead><tr><th scope="col">Year</th><th scope="col">Winner over opponent</th><th scope="col">Largest deficit</th></tr></thead>
-          <tbody>
-            <!-- ti:game-rows -->
-            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8955549026/graphs">Team Yandex over Team Liquid</a></td><td>22,617 gold</td></tr>
-            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8944742846/graphs">Vici Gaming over GamerLegion</a></td><td>21,985 gold</td></tr>
-            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8944611964/graphs">Iron Wing over Team Falcons</a></td><td>33,075 gold</td></tr>
-            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8943357930/graphs">BoomBoys over Iron Wing</a></td><td>26,087 gold</td></tr>
-            <tr><th scope="row">2025</th><td><a href="https://www.opendota.com/matches/8451547891/graphs">Team Falcons over Team Spirit</a></td><td>34,215 gold</td></tr>
-            <tr><th scope="row">2025</th><td><a href="https://www.opendota.com/matches/8449730523/graphs">BB Team over PVISION</a></td><td>29,021 gold</td></tr>
-            <tr><th scope="row">2025</th><td><a href="https://www.opendota.com/matches/8448290176/graphs">Yakutou Brothers over Nigma Galaxy</a></td><td>22,253 gold</td></tr>
-            <tr><th scope="row">2019</th><td><a href="https://www.opendota.com/matches/4967996576/graphs">Team Secret over Newbee</a></td><td>22,469 gold</td></tr>
-            <tr><th scope="row">2019</th><td><a href="https://www.opendota.com/matches/4967655141/graphs">TNC Predator over KEEN GAMING</a></td><td>23,107 gold</td></tr>
-            <tr><th scope="row">2017</th><td><a href="https://www.opendota.com/matches/3356083896/graphs">iG.Vitality over Team Empire</a></td><td>24,675 gold</td></tr>
-            <!-- /ti:game-rows -->
-          </tbody>
-        </table>
-      </details>
-      <p class="note">Games run from the championship group stage through the grand final, including tiebreakers. A complete gold graph is needed to confirm a comeback. Qualifiers and exhibition games are excluded.</p>
-      <div class="source-links">
-        <a href="data/international-games.csv" download>Download the game records (CSV)</a>
-        <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/international.py">Data sources and analysis code</a>
-      </div>
     </section>
     <section class="edition-section character-section" id="character-trends" aria-labelledby="character-title">
       <h2 id="character-title">Most-picked characters, <span>2016–2026</span></h2>
@@ -372,6 +245,133 @@
       <div class="source-links">
         <a href="data/character-rates.csv" download>Download yearly picks, wins and rates (CSV)</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/character_trends.py">Character analysis code</a>
+      </div>
+    </section>
+    <section class="annual" id="annual-trends" aria-label="Starting sides and comebacks by year">
+      <div class="annual-panels">
+        <section class="annual-panel" id="starting-side" aria-labelledby="side-title">
+          <div>
+            <h2 id="side-title">Did one starting side win more?</h2>
+            <p class="annual-stat">50.4% <span>won by Radiant</span></p>
+            <p class="annual-copy">Radiant and Dire are the two sides of the map. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
+          </div>
+          <figure>
+            <figcaption>Opening games won by Radiant</figcaption>
+            <div class="annual-plot" id="side-plot"></div>
+            <p class="annual-reading" id="side-reading">Radiant won 47.9% of openers in 2022 and 51.4% in 2025.</p>
+          </figure>
+          <div class="annual-tools">
+            <label class="band-control" id="trend-year-control" hidden>Year for both charts
+              <select id="trend-year"></select>
+            </label>
+            <span class="sr-only" role="status" id="annual-update"></span>
+            <p class="note">The 2026 sample ends on September 13. The dashed line marks an even split. The records show each team’s starting side. The coin-flip choice is unrecorded.</p>
+          </div>
+        </section>
+        <section class="annual-panel" id="comebacks" aria-labelledby="comeback-title">
+          <div>
+            <h2 id="comeback-title">How rare is a big comeback?</h2>
+            <p class="annual-stat">1 in 240 <span>games</span></p>
+            <p class="annual-copy">Gold buys equipment. In 835 of 200,737 games with complete gold records, the winner had been more than 20,000 gold behind at some point.</p>
+          </div>
+          <figure>
+            <figcaption>Comebacks per 1,000 games</figcaption>
+            <div class="annual-plot" id="comeback-plot"></div>
+            <p class="annual-reading" id="comeback-reading">Comebacks peaked at 5.6 per 1,000 games in 2023 and fell to 3.5 by 2025.</p>
+          </figure>
+        </section>
+      </div>
+      <p class="notice" id="annual-error" role="alert" hidden>The charts couldn’t load. <a href="data/annual-trends.csv">Open the yearly counts (CSV).</a></p>
+      <noscript><p class="note"><a href="data/annual-trends.csv">Read both yearly trends in the downloadable CSV.</a></p></noscript>
+      <details class="annual-detail" id="comeback-example">
+        <summary>Explore one comeback, minute by minute</summary>
+        <div class="annual-example">
+          <div>
+            <h3>Nigma Galaxy vs. Yakutou Brothers</h3>
+            <p>At The International 2025, Nigma led by 22,253 gold at minute 37. Yakutou pulled ahead by minute 45 and won the game.</p>
+            <p><a href="https://www.opendota.com/matches/8448290176/graphs">See the original match graph</a></p>
+          </div>
+          <figure>
+            <figcaption>Nigma’s gold lead, minute by minute</figcaption>
+            <p class="note">Above zero, Nigma led. Below zero, Yakutou led.</p>
+            <div class="annual-plot" id="example-plot"></div>
+            <div class="minute-control" id="example-control" hidden>
+              <label for="example-minute">Game minute</label>
+              <input id="example-minute" type="range" min="0" max="60" step="1" value="37">
+              <output id="example-reading" for="example-minute"></output>
+            </div>
+          </figure>
+        </div>
+      </details>
+      <details class="annual-detail" id="annual-counts">
+        <summary>See the counts for every year</summary>
+        <div class="annual-table" id="annual-table" hidden>
+          <table>
+            <caption class="sr-only">Yearly Radiant win rates in opening games and comeback rates per 1,000 games</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Radiant wins / openers</th><th scope="col">Win rate</th><th scope="col">Comebacks / games</th><th scope="col">Per 1,000</th></tr></thead>
+            <tbody id="annual-rows"></tbody>
+          </table>
+        </div>
+        <p class="source-links"><a href="data/annual-trends.csv" download>Download annual results (CSV)</a></p>
+      </details>
+    </section>
+    <section class="edition-section" id="ti-comebacks" aria-labelledby="ti-title">
+      <div class="edition-layout">
+        <div class="edition-intro">
+          <h2 id="ti-title">Comebacks at The International</h2>
+          <p>The International is Dota 2’s world championship. How often did a team win after falling more than 20,000 gold behind?</p>
+          <!-- ti:comeback-summary -->
+          <p class="edition-stat">10 <span>confirmed comebacks</span></p>
+          <p>I could check the full gold history for <strong>1,706 of 1,726 games</strong>. The highest count was <strong>4 in 2026</strong>.</p>
+          <!-- /ti:comeback-summary -->
+        </div>
+        <div class="edition-table-wrap">
+          <table class="edition-table" id="ti-counts">
+            <caption>Championship games by year</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Confirmed comebacks</th><th scope="col">Games checked / played</th></tr></thead>
+            <tbody>
+              <!-- ti:count-rows -->
+              <tr data-year="2016"><th scope="row">2016</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>157 / 159</td></tr>
+              <tr data-year="2017"><th scope="row">2017</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:25.00%"></span></span><span>1</span></span></td><td>184 / 191</td></tr>
+              <tr data-year="2018"><th scope="row">2018</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>190 / 195</td></tr>
+              <tr data-year="2019"><th scope="row">2019</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:50.00%"></span></span><span>2</span></span></td><td>189 / 193</td></tr>
+              <tr data-year="2020"><th scope="row">2020</th><td colspan="2" class="edition-gap"><a href="https://www.dota2.com/newsentry/2200515455800410421">Tournament postponed to 2021</a></td></tr>
+              <tr data-year="2021"><th scope="row">2021</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>194 / 194</td></tr>
+              <tr data-year="2022"><th scope="row">2022</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>231 / 231</td></tr>
+              <tr data-year="2023"><th scope="row">2023</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>149 / 150</td></tr>
+              <tr data-year="2024"><th scope="row">2024</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:0.00%"></span></span><span>0</span></span></td><td>121 / 122</td></tr>
+              <tr data-year="2025"><th scope="row">2025</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:75.00%"></span></span><span>3</span></span></td><td>144 / 144</td></tr>
+              <tr data-year="2026"><th scope="row">2026</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:100.00%"></span></span><span>4</span></span></td><td>147 / 147</td></tr>
+              <!-- /ti:count-rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <details class="annual-detail edition-detail" id="ti-games">
+        <summary>See the comeback games and their gold graphs</summary>
+        <table class="game-list">
+          <caption class="sr-only">Championship comeback winners, opponents and largest recorded deficits</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Winner over opponent</th><th scope="col">Largest deficit</th></tr></thead>
+          <tbody>
+            <!-- ti:game-rows -->
+            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8955549026/graphs">Team Yandex over Team Liquid</a></td><td>22,617 gold</td></tr>
+            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8944742846/graphs">Vici Gaming over GamerLegion</a></td><td>21,985 gold</td></tr>
+            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8944611964/graphs">Iron Wing over Team Falcons</a></td><td>33,075 gold</td></tr>
+            <tr><th scope="row">2026</th><td><a href="https://www.opendota.com/matches/8943357930/graphs">BoomBoys over Iron Wing</a></td><td>26,087 gold</td></tr>
+            <tr><th scope="row">2025</th><td><a href="https://www.opendota.com/matches/8451547891/graphs">Team Falcons over Team Spirit</a></td><td>34,215 gold</td></tr>
+            <tr><th scope="row">2025</th><td><a href="https://www.opendota.com/matches/8449730523/graphs">BB Team over PVISION</a></td><td>29,021 gold</td></tr>
+            <tr><th scope="row">2025</th><td><a href="https://www.opendota.com/matches/8448290176/graphs">Yakutou Brothers over Nigma Galaxy</a></td><td>22,253 gold</td></tr>
+            <tr><th scope="row">2019</th><td><a href="https://www.opendota.com/matches/4967996576/graphs">Team Secret over Newbee</a></td><td>22,469 gold</td></tr>
+            <tr><th scope="row">2019</th><td><a href="https://www.opendota.com/matches/4967655141/graphs">TNC Predator over KEEN GAMING</a></td><td>23,107 gold</td></tr>
+            <tr><th scope="row">2017</th><td><a href="https://www.opendota.com/matches/3356083896/graphs">iG.Vitality over Team Empire</a></td><td>24,675 gold</td></tr>
+            <!-- /ti:game-rows -->
+          </tbody>
+        </table>
+      </details>
+      <p class="note">Games run from the championship group stage through the grand final, including tiebreakers. A complete gold graph is needed to confirm a comeback. Qualifiers and exhibition games are excluded.</p>
+      <div class="source-links">
+        <a href="data/international-games.csv" download>Download the game records (CSV)</a>
+        <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/international.py">Data sources and analysis code</a>
       </div>
     </section>
   </main>
