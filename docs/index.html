@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10131b">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Explore Kenny Veloso’s analysis of 211,051 professional Dota 2 matches, including a scheduling forecast tested on 18,603 tournament series.">
+  <meta name="description" content="Explore 211,051 professional Dota 2 games. See how often teams overcame a 20,000-gold deficit and how often each starting side won the opening game.">
   <title>Dota 2 match analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=scheduling-2">
+  <link rel="stylesheet" href="styles.css?v=annual-1">
   <script src="app.js?v=scheduling-2" defer></script>
+  <script src="annual.js?v=1" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to analysis</a>
@@ -16,18 +17,93 @@
     <div class="wrap top-inner">
       <a class="author" href="https://kennyveloso.github.io/">Kenny Veloso</a>
       <nav aria-label="Main navigation">
+        <a href="#comebacks">Comebacks</a>
+        <a href="#starting-side">Starting side</a>
         <a href="#scheduling">Scheduling</a>
-        <a href="#match-trends">Match trends</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">GitHub</a>
       </nav>
     </div>
   </header>
   <main class="wrap" id="main">
     <header class="hero">
-      <p class="eyebrow">Competitive esports <span aria-hidden="true">/</span> 2016–2026</p>
+      <p class="eyebrow">Competitive esports <span aria-hidden="true">/</span> Jan 2016 – Sep 2026</p>
       <h1>Dota 2 match analysis</h1>
-      <p class="deck">Explore tournament scheduling and comeback trends in 211,051 professional matches of Dota 2, a five-on-five competitive video game.</p>
+      <p class="deck">In Dota 2, two teams of five compete on opposite sides of a map. I analyzed 211,051 professional games to see how often teams overcame a big deficit and whether one starting side won more often.</p>
     </header>
+    <section class="annual" id="annual-trends" aria-label="Comebacks and starting sides by year">
+      <div class="annual-panels">
+        <section class="annual-panel" id="comebacks" aria-labelledby="comeback-title">
+          <h2 id="comeback-title">How rare is a big comeback?</h2>
+          <p class="annual-stat">1 in 240 <span>games</span></p>
+          <p class="annual-copy">Gold buys equipment. In 835 of 200,737 games with complete gold records, the winner had been more than 20,000 gold behind at some point.</p>
+          <figure>
+            <figcaption>Comebacks per 1,000 games</figcaption>
+            <div class="annual-plot" id="comeback-plot"></div>
+          </figure>
+          <p class="annual-reading" id="comeback-reading">Comebacks peaked at 5.6 per 1,000 games in 2023 and fell to 3.5 by 2025.</p>
+        </section>
+        <section class="annual-panel" id="starting-side" aria-labelledby="side-title">
+          <h2 id="side-title">Did one starting side win more?</h2>
+          <p class="annual-stat">50.4% <span>won by Radiant</span></p>
+          <p class="annual-copy">Radiant and Dire are the two sides of the map. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
+          <figure>
+            <figcaption>Opening games won by Radiant</figcaption>
+            <div class="annual-plot" id="side-plot"></div>
+          </figure>
+          <p class="annual-reading" id="side-reading">Radiant won 47.9% of openers in 2022 and 51.4% in 2025.</p>
+        </section>
+      </div>
+      <div class="annual-tools">
+        <label class="band-control" id="trend-year-control" hidden>Inspect a year
+          <select id="trend-year"></select>
+        </label>
+        <span class="sr-only" role="status" id="annual-update"></span>
+        <p class="note">The 2026 sample ends on September 13. The dashed line on the starting-side chart marks an even split.</p>
+      </div>
+      <p class="notice" id="annual-error" role="alert" hidden>The charts couldn’t load. <a href="data/annual-trends.csv">Open the yearly counts (CSV).</a></p>
+      <noscript><p class="note"><a href="data/annual-trends.csv">Read both yearly trends in the downloadable CSV.</a></p></noscript>
+      <details class="annual-detail" id="comeback-example">
+        <summary>Explore one comeback, minute by minute</summary>
+        <div class="annual-example">
+          <div>
+            <h3>Nigma Galaxy vs. Yakutou Brothers</h3>
+            <p>At The International 2025, Nigma led by 22,253 gold at minute 37. Yakutou pulled ahead by minute 45 and won the game.</p>
+            <p><a href="https://www.opendota.com/matches/8448290176/graphs">See the original match graph</a></p>
+          </div>
+          <figure>
+            <figcaption>Nigma’s gold lead, minute by minute</figcaption>
+            <p class="note">Above zero, Nigma led. Below zero, Yakutou led.</p>
+            <div class="annual-plot" id="example-plot"></div>
+            <div class="minute-control" id="example-control" hidden>
+              <label for="example-minute">Game minute</label>
+              <input id="example-minute" type="range" min="0" max="60" step="1" value="37">
+              <output id="example-reading" for="example-minute"></output>
+            </div>
+          </figure>
+        </div>
+      </details>
+      <details class="annual-detail" id="annual-counts">
+        <summary>See the counts for every year</summary>
+        <div class="annual-table" id="annual-table" hidden>
+          <table>
+            <caption class="sr-only">Yearly comeback rates per 1,000 games and Radiant win rates in opening games</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Comebacks / games</th><th scope="col">Per 1,000</th><th scope="col">Radiant wins / openers</th><th scope="col">Win rate</th></tr></thead>
+            <tbody id="annual-rows"></tbody>
+          </table>
+        </div>
+        <p class="source-links"><a href="data/annual-trends.csv" download>Download annual results (CSV)</a></p>
+      </details>
+      <details class="annual-detail" id="annual-method">
+        <summary>How I measured both trends</summary>
+        <p>I matched each game’s result to its gold graph and checked every whole minute against all ten players’ gold totals. For each of the 200,737 complete graphs, I measured the winning team’s largest recorded deficit. Crossing 20,000 more than once still counts as one comeback. A deficit of exactly 20,000 falls outside the cutoff.</p>
+        <p>For starting sides, I took the first game of each completed best-of-three series played in the standard tournament draft format. The match records identify the side each team played. The coin-flip winner and the team’s choice of side or draft order are unrecorded. The rates describe outcomes for teams playing Radiant.</p>
+        <div class="source-links">
+          <a href="https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023?datasetVersionNumber=257">Source match data</a>
+          <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/annual_trends.py">Python and SQL analysis</a>
+          <a href="#match-trends">Explore leads at specific game times</a>
+        </div>
+      </details>
+    </section>
     <section class="schedule" id="scheduling" aria-labelledby="schedule-title">
       <div class="schedule-head">
         <div class="section-intro">
@@ -88,7 +164,7 @@
     <p id="error" class="notice" hidden role="alert"></p>
     <section class="explorer" id="match-trends" aria-labelledby="chart-title">
       <div class="section-intro">
-        <h2 id="chart-title">Leads and comebacks by year</h2>
+        <h2 id="chart-title">Who won after leading at a specific minute?</h2>
         <p id="annual-summary">Choose when to measure the lead and how far apart the teams were.</p>
       </div>
       <form class="controls" id="controls">
@@ -167,7 +243,7 @@
         <div class="source-links">
           <a href="data/gold-by-year.csv" download>Download yearly results (CSV)</a>
           <a href="data/match-checkpoints.csv.gz" download>Match checkpoints (CSV.gz)</a>
-          <a href="https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023/versions/257">Source dataset, version 257</a>
+          <a href="https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023?datasetVersionNumber=257">Source dataset, version 257</a>
           <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">Analysis code</a>
         </div>
       </div>

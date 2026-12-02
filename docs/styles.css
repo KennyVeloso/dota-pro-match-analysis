@@ -30,14 +30,14 @@ main[id], section[id], details[id] { scroll-margin-top: 5rem; }
 .author { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; text-decoration: none; letter-spacing: -.035em; }
 nav { flex-wrap: wrap; }
 nav a { font-size: .94rem; color: var(--secondary); }
-.hero { padding: clamp(2.3rem, 6vw, 4.7rem) 0 clamp(2rem, 5vw, 3.5rem); }
+.hero { padding: clamp(2rem, 4.5vw, 3.4rem) 0 clamp(1.7rem, 3.4vw, 2.5rem); }
 p, h1, h2, h3, figure { margin: 0; }
 .eyebrow, .legend, .note { color: var(--quiet); }
 .eyebrow { font-size: .94rem; font-weight: 600; }
 .eyebrow span { padding-inline: .38rem; color: var(--plot); }
 h1,h2 { font-family: var(--serif); }
 h1 { font-size: clamp(3.1rem, 7.5vw, 5.9rem); line-height: 1.05; font-weight: 500; letter-spacing: -.055em; margin: .55rem 0 .7rem; }
-.deck { font-size: clamp(1.13rem, 2.8vw, 1.48rem); color: var(--secondary); line-height: 1.45; max-width: 43rem; }
+.deck { font-size: clamp(1.13rem, 2.8vw, 1.48rem); color: var(--secondary); line-height: 1.45; max-width: 49rem; }
 h2 { font-size: clamp(1.7rem, 3.1vw, 2.35rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.16; }
 h3 { font-size: 1rem; font-weight: 650; }
 .explorer { border-top: 1px solid var(--border); padding-top: 1.8rem; }
@@ -122,6 +122,54 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
 .schedule-bar progress::-moz-progress-bar { background: var(--bar-color); }
 #fixed-bar { --bar-color: #97a5bf; }
 #forecast-bar { --bar-color: var(--plot); }
+.annual { border-top: 2px solid var(--plot); padding: 1.45rem 0 2rem; }
+.annual-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.annual-panel { --line: var(--plot); display: grid; grid-template-rows: auto auto 1fr auto auto; align-content: start; min-width: 0; padding: clamp(1.05rem, 2.2vw, 1.55rem); background: var(--panel); border: 1px solid var(--border); border-radius: .55rem; }
+#starting-side { --line: var(--ochre); }
+.annual-panel h2 { font-size: clamp(1.55rem, 2.6vw, 2.1rem); }
+.annual-stat { margin-top: .55rem; color: var(--line); font: 500 clamp(2.8rem, 5.15vw, 4.25rem)/1.05 var(--serif); letter-spacing: -.055em; }
+.annual-stat span { color: var(--secondary); font: 500 1rem/1.4 "Segoe UI", Arial, sans-serif; letter-spacing: 0; white-space: nowrap; }
+.annual-copy { margin: .8rem 0 1.1rem; color: var(--secondary); }
+.annual figure { min-width: 0; }
+.annual figcaption, .minute-control label { font-weight: 650; }
+.annual-plot { width: 100%; }
+.annual-plot svg { display: block; width: 100%; cursor: crosshair; }
+.annual-line { fill: none; stroke: var(--line, var(--plot)); stroke-width: 2.6; stroke-linejoin: round; }
+.annual-dot { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+.annual-dot.active { fill: var(--line, var(--plot)); stroke: var(--surface); stroke-width: 1.7; }
+.annual-reference { stroke: var(--quiet); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.annual-guide { stroke: var(--line, var(--plot)); stroke-dasharray: 2 4; opacity: .45; }
+.annual-reading { padding-top: .65rem; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.annual-tools { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem 1.4rem; margin: 1rem 0; }
+.annual-tools .note { margin: .3rem 0; max-width: 40rem; }
+.annual-detail { padding: .65rem 0; border-top: 1px solid var(--border); }
+.annual-detail summary { padding: .2rem 0; }
+.annual-detail > p, .annual-example p { max-width: 53rem; margin-top: .6rem; color: var(--secondary); }
+.annual-example { display: grid; grid-template-columns: minmax(12rem, .85fr) minmax(0, 1.6fr); gap: .8rem 2rem; margin: 1rem 0 .6rem; }
+.annual-example a { color: var(--plot); }
+.annual-example figure > .note { margin: .15rem 0 .3rem; }
+.minute-control { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .3rem .9rem; }
+.minute-control input { width: 100%; min-width: 0; height: 1.65rem; accent-color: var(--plot); cursor: pointer; }
+.minute-control output { grid-column: 1/-1; font-variant-numeric: tabular-nums; color: var(--secondary); }
+.annual-table { max-width: 52rem; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 761px) {
+    .annual-panels { row-gap: 0; }
+    .annual-panel { grid-row: span 5; grid-template-rows: subgrid; }
+  }
+}
+@media (max-width: 760px) {
+  .annual-panels, .annual-example { grid-template-columns: 1fr; }
+  .annual-panel { display: block; }
+  .annual-tools { align-items: start; }
+  .top-inner { flex-wrap: wrap; gap: .25rem 1rem; padding-block: .45rem; }
+  nav { gap: .4rem 1rem; }
+}
+@media (max-width: 480px) {
+  .annual-table table { font-size: .875rem; }
+  .annual-table td, .annual-table th { padding-inline: .18rem; }
+  .annual-table th:first-child { padding-left: 0; }
+}
 .schedule-example { max-width: 53rem; margin: 1rem 0 1.25rem; }
 .schedule-example p, .schedule-method p { color: var(--secondary); max-width: 53rem; margin-top: .4rem; }
 .schedule-example p strong { color: var(--ink); }

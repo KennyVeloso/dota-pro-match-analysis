@@ -1,5 +1,11 @@
 # Dota 2 match analysis
 
+## Comebacks and starting sides
+
+Across 200,737 professional games with complete minute-by-minute gold records, 835 winners had fallen more than 20,000 gold behind. That works out to roughly one comeback in every 240 games. In a separate sample of 52,924 best-of-three opening games, teams playing the Radiant side won 50.4%. Side choice after the coin flip is unrecorded. The yearly charts cover 2016 through September 13, 2026. [Interactive dashboard](https://kennyveloso.github.io/dota-pro-match-analysis/#annual-trends) · [Yearly counts](docs/data/annual-trends.csv)
+
+The Python analysis checks every whole minute against all ten player records. SQL groups each game once and calculates separate annual counts for complete gold graphs and series openers. After extracting the original archive as described below, run `python analysis/annual_trends.py work/raw work/release-v257.zip` to regenerate both charts and the example game. [Analysis code](analysis/annual_trends.py)
+
 ## Would two hours be enough?
 
 A best-of-three series ends when a team wins two games. I tested whether using the length of earlier series at each tournament would work better than booking two hours for everybody. The test covered 18,603 series from January 1, 2024 through September 13, 2026.
@@ -29,7 +35,7 @@ The source team table has two records for each of 72 matches. Team names or othe
 
 **Did a gold lead at 20 minutes matter in every year of pro Dota 2?** Yes. The leading team won **143,808 of 192,599 eligible games (74.7%)**. The annual rate ranged from **73.2% in 2020** to **78.8% in 2016**. In the partial 2026 season it was **74.5%** through September 13.
 
-[Explore the results](https://kennyveloso.github.io/dota-pro-match-analysis/) · [Download annual counts](docs/data/gold-by-year.csv) · [Download match-level checkpoints](docs/data/match-checkpoints.csv.gz) · [Source dataset, version 257](https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023/versions/257)
+[Explore the results](https://kennyveloso.github.io/dota-pro-match-analysis/) · [Download annual counts](docs/data/gold-by-year.csv) · [Download match-level checkpoints](docs/data/match-checkpoints.csv.gz) · [Source dataset, version 257](https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023?datasetVersionNumber=257)
 
 ## How big a lead?
 
@@ -86,7 +92,7 @@ python -m http.server 8000 --directory docs
 
 Open `http://localhost:8000`. In the compressed CSV, `radiant_win` is 1 for a Radiant victory and 0 for Dire. Each `gold` column is the verified signed lead at that game minute. A blank marks a missing or ineligible snapshot, and zero marks a tie.
 
-**From the original files**, download [version 257 of BwandoWando's dataset](https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023/versions/257) as `work/release-v257.zip` (9.23 GB). The archive SHA-256 is `fff6d923e3de6a8623765a91057f2043b7f7a5a182a7d680805b755912307320`. The clock audit streams the player tables directly from the zip.
+**From the original files**, download [version 257 of BwandoWando's dataset](https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023?datasetVersionNumber=257) as `work/release-v257.zip` (9.23 GB). The archive SHA-256 is `fff6d923e3de6a8623765a91057f2043b7f7a5a182a7d680805b755912307320`. The clock audit streams the player tables directly from the zip.
 
 ```sh
 python analysis/download.py work/raw --archive work/release-v257.zip
