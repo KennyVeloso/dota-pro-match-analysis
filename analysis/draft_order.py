@@ -16,6 +16,11 @@ from scheduling import load_series
 
 
 SCOPES = ("all", "openers")
+SIDES = ("radiant", "dire")
+PICK_ORDERS = ("first", "second")
+# Each game pairs these two side/pick combinations and has exactly one winner.
+OPPONENT = {"radiant_first": "dire_second", "radiant_second": "dire_first",
+            "dire_first": "radiant_second", "dire_second": "radiant_first"}
 CSV_PATH = ROOT / "docs/data/draft-order.csv"
 PAGE_PATH = ROOT / "docs/index.html"
 
@@ -77,7 +82,9 @@ def count_drafts(raw):
                 group = counts[key]
                 group["candidate_games"] += 1
                 if first is not None:
-                    group["first_pick_wins" if first == winner else "second_pick_wins"] += 1
+                    order = "first" if first == winner else "second"
+                    group[f"{order}_pick_wins"] += 1
+                    group[f"{SIDES[winner]}_{order}_wins"] += 1
                     through[key] = max(through.get(key, day), day)
     if sum(c["candidate_games"] for (year, scope), c in counts.items() if scope == "openers") != len(openers):
         raise ValueError("Some series openers have no match result")
@@ -92,14 +99,58 @@ def write_counts(raw, destination):
     counts, through = count_drafts(raw)
     with destination.open("w", encoding="utf-8", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
+        side_fields = [f"{combo}_{field}" for combo in OPPONENT for field in ("wins", "games", "win_pct")]
         writer.writerow(["year", "scope", "through_date", "candidate_games", "eligible_games",
-                         "first_pick_wins", "second_pick_wins", "first_pick_win_pct", "second_pick_win_pct"])
+                         "first_pick_wins", "second_pick_wins", "first_pick_win_pct", "second_pick_win_pct",
+                         *side_fields])
         for (year, scope), c in sorted(counts.items()):
             first, second = c["first_pick_wins"], c["second_pick_wins"]
             games = first + second
             rates = [percent(w, games).removesuffix("%") if games else "" for w in (first, second)]
+            breakdown = []
+            for combo, opponent in OPPONENT.items():
+                won = c[f"{combo}_wins"]
+                played = won + c[f"{opponent}_wins"]
+                breakdown.extend((won, played, percent(won, played).removesuffix("%") if played else ""))
             writer.writerow([year, scope, through.get((year, scope), ""), c["candidate_games"], games,
-                             first, second, *rates])
+                             first, second, *rates, *breakdown])
+
+
+def side_table(scope, rows, labels):
+    fields = [f"{combo}_{unit}" for combo in OPPONENT for unit in ("wins", "games")]
+    total = {field: sum(int(row[field]) for row in rows) for field in fields}
+    hidden = "" if scope == "all" else " hidden"
+    lines = [f'<tbody data-scope="{scope}"{hidden}>']
+    for row in [dict(year="all", **total), *sorted(rows, key=lambda r: r["year"])]:
+        year = row["year"]
+        cells = [f'<th scope="row">{labels.get(year, "All years")}</th>']
+        for combo in OPPONENT:
+            wins, games = int(row[combo + "_wins"]), int(row[combo + "_games"])
+            cells.append(f'<td data-matchup="{combo}" data-wins="{wins}" data-games="{games}">'
+                         f'{percent(wins, games)}</td>')
+        lines.append(f'  <tr data-year="{year}">{"".join(cells)}</tr>')
+    lines.append('</tbody>')
+    return lines, total
+
+
+def side_cards(total):
+    lines = []
+    for side in SIDES:
+        name = side.title()
+        lines.extend([f'<section class="draft-side-card" aria-labelledby="draft-{side}-title">',
+                      f'  <header class="side-heading"><h4 id="draft-{side}-title">{name}</h4>'
+                      f'<span id="{side}-draft-period" hidden></span></header>', '  <dl class="side-metrics">'])
+        for order in PICK_ORDERS:
+            key = f"{side}_{order}"
+            wins, games = total[key + "_wins"], total[key + "_games"]
+            lines.extend([f'    <div class="pick-{order}"><dt>{order.title()} pick</dt>',
+                          f'      <dd><strong id="{key}-rate">{percent(wins, games)}</strong>'
+                          f'<span id="{key}-count">{wins:,} wins in {games:,} games</span></dd></div>'])
+        lines.extend(['  </dl>', f'  <figure class="side-history" id="{side}-history" hidden>',
+                      '    <figcaption>Win rate by year</figcaption>',
+                      f'    <div class="side-plot" id="{side}-draft-plot"></div>',
+                      '  </figure>', '</section>'])
+    return lines
 
 
 def render(page, rows):
@@ -109,12 +160,16 @@ def render(page, rows):
     labels = {y: y + (" (partial)" if partial and y == last_date[:4] else "") for y in years}
     options = [f'<option value="{y}">{labels[y]}</option>' for y in years]
     tables = []
+    side_tables = []
+    side_totals = {}
     totals = {}
     for scope in SCOPES:
         subset = [r for r in rows if r["scope"] == scope]
         yearly = {r["year"]: (int(r["first_pick_wins"]), int(r["second_pick_wins"])) for r in subset}
         if len(yearly) != len(subset) or set(yearly) != set(years):
             raise ValueError(f"Incomplete or duplicate yearly counts for {scope}")
+        side_body, side_totals[scope] = side_table(scope, subset, labels)
+        side_tables.extend(side_body)
         first_total = sum(first for first, _ in yearly.values())
         second_total = sum(second for _, second in yearly.values())
         totals[scope] = (first_total, second_total)
@@ -143,7 +198,12 @@ def render(page, rows):
     cutoff = [f'<p class="note">Draft order was verified in {sum(totals["openers"]):,} of {openers:,} '
               'best-of-three opening games. Each team must have five recorded character picks. Bans are skipped. '
               f'The {end.year} sample ends {end:%B} {end.day}. The coin-flip winner is unrecorded.</p>']
-    return fill_blocks(page, "draft-order", {"years": options, "summary": summary, "tables": tables, "coverage": cutoff})
+    period = ['<p class="note side-period"><span id="draft-chart-hint" hidden>'
+              'Select a year on either chart to see the win counts. </span>'
+              f'The {end.year} sample ends {end:%B} {end.day}.</p>']
+    return fill_blocks(page, "draft-order", {"years": options, "summary": summary, "tables": tables, "coverage": cutoff,
+                                             "side-cards": side_cards(side_totals["all"]), "side-tables": side_tables,
+                                             "side-period": period})
 
 
 if __name__ == "__main__":

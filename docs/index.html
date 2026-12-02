@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore 211,051 professional Dota 2 games, including year-by-year comebacks and prize pools at The International from 2016 to 2026.">
   <title>Dota 2 Competitive Analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=draft-order-1">
-  <script src="app.js?v=draft-order-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=draft-sides-1">
+  <script src="app.js?v=draft-sides-1" defer></script>
   <script src="annual.js?v=section-order-1" defer></script>
 </head>
 <body>
@@ -284,32 +284,109 @@
             <p class="draft-sample" id="draft-sample">204,538 games with a complete draft.</p>
             <!-- /draft-order:summary -->
           </div>
-          <div class="draft-controls" id="draft-controls" hidden>
-            <label class="band-control">Games
-              <select id="draft-scope" aria-controls="draft-results draft-year-table">
-                <option value="all">All eligible games</option>
-                <option value="openers">Best-of-three opening games</option>
-              </select>
-            </label>
-            <label class="band-control">Year
-              <select id="draft-year" aria-controls="draft-results">
-                <option value="all">All years</option>
-                <!-- draft-order:years -->
-                <option value="2016">2016</option>
-                <option value="2017">2017</option>
-                <option value="2018">2018</option>
-                <option value="2019">2019</option>
-                <option value="2020">2020</option>
-                <option value="2021">2021</option>
-                <option value="2022">2022</option>
-                <option value="2023">2023</option>
-                <option value="2024">2024</option>
-                <option value="2025">2025</option>
-                <option value="2026">2026 (partial)</option>
-                <!-- /draft-order:years -->
-              </select>
-            </label>
-          </div>
+          <section class="draft-by-side" id="draft-sides" aria-labelledby="draft-sides-title">
+            <h3 id="draft-sides-title">Win rates by map side and draft order</h3>
+            <p class="side-intro">Each win rate uses only the games that side played with that pick order.</p>
+            <div class="draft-controls" id="draft-controls" hidden>
+              <label class="band-control">Games
+                <select id="draft-scope" aria-controls="draft-results draft-side-cards draft-year-table draft-side-table">
+                  <option value="all">All eligible games</option>
+                  <option value="openers">Best-of-three opening games</option>
+                </select>
+              </label>
+              <label class="band-control">Year
+                <select id="draft-year" aria-controls="draft-results draft-side-cards">
+                  <option value="all">All years</option>
+                  <!-- draft-order:years -->
+                  <option value="2016">2016</option>
+                  <option value="2017">2017</option>
+                  <option value="2018">2018</option>
+                  <option value="2019">2019</option>
+                  <option value="2020">2020</option>
+                  <option value="2021">2021</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026 (partial)</option>
+                  <!-- /draft-order:years -->
+                </select>
+              </label>
+            </div>
+            <div class="draft-side-cards" id="draft-side-cards">
+              <!-- draft-order:side-cards -->
+              <section class="draft-side-card" aria-labelledby="draft-radiant-title">
+                <header class="side-heading"><h4 id="draft-radiant-title">Radiant</h4><span id="radiant-draft-period" hidden></span></header>
+                <dl class="side-metrics">
+                  <div class="pick-first"><dt>First pick</dt>
+                    <dd><strong id="radiant_first-rate">51.69%</strong><span id="radiant_first-count">51,787 wins in 100,191 games</span></dd></div>
+                  <div class="pick-second"><dt>Second pick</dt>
+                    <dd><strong id="radiant_second-rate">50.86%</strong><span id="radiant_second-count">53,076 wins in 104,347 games</span></dd></div>
+                </dl>
+                <figure class="side-history" id="radiant-history" hidden>
+                  <figcaption>Win rate by year</figcaption>
+                  <div class="side-plot" id="radiant-draft-plot"></div>
+                </figure>
+              </section>
+              <section class="draft-side-card" aria-labelledby="draft-dire-title">
+                <header class="side-heading"><h4 id="draft-dire-title">Dire</h4><span id="dire-draft-period" hidden></span></header>
+                <dl class="side-metrics">
+                  <div class="pick-first"><dt>First pick</dt>
+                    <dd><strong id="dire_first-rate">49.14%</strong><span id="dire_first-count">51,271 wins in 104,347 games</span></dd></div>
+                  <div class="pick-second"><dt>Second pick</dt>
+                    <dd><strong id="dire_second-rate">48.31%</strong><span id="dire_second-count">48,404 wins in 100,191 games</span></dd></div>
+                </dl>
+                <figure class="side-history" id="dire-history" hidden>
+                  <figcaption>Win rate by year</figcaption>
+                  <div class="side-plot" id="dire-draft-plot"></div>
+                </figure>
+              </section>
+              <!-- /draft-order:side-cards -->
+            </div>
+            <!-- draft-order:side-period -->
+            <p class="note side-period"><span id="draft-chart-hint" hidden>Select a year on either chart to see the win counts. </span>The 2026 sample ends September 13.</p>
+            <!-- /draft-order:side-period -->
+            <details class="draft-years side-year-detail" id="draft-side-counts">
+              <summary>See Radiant and Dire win rates for every year</summary>
+              <table id="draft-side-table">
+                <caption class="sr-only" id="draft-side-caption">Win rates by map side and pick order for all eligible games</caption>
+                <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+                <thead><tr><th scope="col" rowspan="2">Year</th><th scope="colgroup" colspan="2">Radiant</th><th scope="colgroup" colspan="2">Dire</th></tr>
+                  <tr><th scope="col">First pick</th><th scope="col">Second pick</th><th scope="col">First pick</th><th scope="col">Second pick</th></tr></thead>
+                <!-- draft-order:side-tables -->
+                <tbody data-scope="all">
+                  <tr data-year="all"><th scope="row">All years</th><td data-matchup="radiant_first" data-wins="51787" data-games="100191">51.69%</td><td data-matchup="radiant_second" data-wins="53076" data-games="104347">50.86%</td><td data-matchup="dire_first" data-wins="51271" data-games="104347">49.14%</td><td data-matchup="dire_second" data-wins="48404" data-games="100191">48.31%</td></tr>
+                  <tr data-year="2016"><th scope="row">2016</th><td data-matchup="radiant_first" data-wins="2101" data-games="4085">51.43%</td><td data-matchup="radiant_second" data-wins="1756" data-games="3480">50.46%</td><td data-matchup="dire_first" data-wins="1724" data-games="3480">49.54%</td><td data-matchup="dire_second" data-wins="1984" data-games="4085">48.57%</td></tr>
+                  <tr data-year="2017"><th scope="row">2017</th><td data-matchup="radiant_first" data-wins="2004" data-games="3857">51.96%</td><td data-matchup="radiant_second" data-wins="2368" data-games="4854">48.78%</td><td data-matchup="dire_first" data-wins="2486" data-games="4854">51.22%</td><td data-matchup="dire_second" data-wins="1853" data-games="3857">48.04%</td></tr>
+                  <tr data-year="2018"><th scope="row">2018</th><td data-matchup="radiant_first" data-wins="2105" data-games="3917">53.74%</td><td data-matchup="radiant_second" data-wins="2539" data-games="4856">52.29%</td><td data-matchup="dire_first" data-wins="2317" data-games="4856">47.71%</td><td data-matchup="dire_second" data-wins="1812" data-games="3917">46.26%</td></tr>
+                  <tr data-year="2019"><th scope="row">2019</th><td data-matchup="radiant_first" data-wins="4403" data-games="8182">53.81%</td><td data-matchup="radiant_second" data-wins="4507" data-games="8523">52.88%</td><td data-matchup="dire_first" data-wins="4016" data-games="8523">47.12%</td><td data-matchup="dire_second" data-wins="3779" data-games="8182">46.19%</td></tr>
+                  <tr data-year="2020"><th scope="row">2020</th><td data-matchup="radiant_first" data-wins="5361" data-games="10459">51.26%</td><td data-matchup="radiant_second" data-wins="5901" data-games="11694">50.46%</td><td data-matchup="dire_first" data-wins="5793" data-games="11694">49.54%</td><td data-matchup="dire_second" data-wins="5098" data-games="10459">48.74%</td></tr>
+                  <tr data-year="2021"><th scope="row">2021</th><td data-matchup="radiant_first" data-wins="4907" data-games="9217">53.24%</td><td data-matchup="radiant_second" data-wins="3662" data-games="7036">52.05%</td><td data-matchup="dire_first" data-wins="3374" data-games="7036">47.95%</td><td data-matchup="dire_second" data-wins="4310" data-games="9217">46.76%</td></tr>
+                  <tr data-year="2022"><th scope="row">2022</th><td data-matchup="radiant_first" data-wins="6600" data-games="13610">48.49%</td><td data-matchup="radiant_second" data-wins="3715" data-games="7526">49.36%</td><td data-matchup="dire_first" data-wins="3811" data-games="7526">50.64%</td><td data-matchup="dire_second" data-wins="7010" data-games="13610">51.51%</td></tr>
+                  <tr data-year="2023"><th scope="row">2023</th><td data-matchup="radiant_first" data-wins="8088" data-games="15859">51.00%</td><td data-matchup="radiant_second" data-wins="6874" data-games="13784">49.87%</td><td data-matchup="dire_first" data-wins="6910" data-games="13784">50.13%</td><td data-matchup="dire_second" data-wins="7771" data-games="15859">49.00%</td></tr>
+                  <tr data-year="2024"><th scope="row">2024</th><td data-matchup="radiant_first" data-wins="7025" data-games="13558">51.81%</td><td data-matchup="radiant_second" data-wins="7981" data-games="15926">50.11%</td><td data-matchup="dire_first" data-wins="7945" data-games="15926">49.89%</td><td data-matchup="dire_second" data-wins="6533" data-games="13558">48.19%</td></tr>
+                  <tr data-year="2025"><th scope="row">2025</th><td data-matchup="radiant_first" data-wins="6117" data-games="11635">52.57%</td><td data-matchup="radiant_second" data-wins="9418" data-games="18301">51.46%</td><td data-matchup="dire_first" data-wins="8883" data-games="18301">48.54%</td><td data-matchup="dire_second" data-wins="5518" data-games="11635">47.43%</td></tr>
+                  <tr data-year="2026"><th scope="row">2026 (partial)</th><td data-matchup="radiant_first" data-wins="3076" data-games="5812">52.92%</td><td data-matchup="radiant_second" data-wins="4355" data-games="8367">52.05%</td><td data-matchup="dire_first" data-wins="4012" data-games="8367">47.95%</td><td data-matchup="dire_second" data-wins="2736" data-games="5812">47.08%</td></tr>
+                </tbody>
+                <tbody data-scope="openers" hidden>
+                  <tr data-year="all"><th scope="row">All years</th><td data-matchup="radiant_first" data-wins="13434" data-games="26449">50.79%</td><td data-matchup="radiant_second" data-wins="13257" data-games="26473">50.08%</td><td data-matchup="dire_first" data-wins="13216" data-games="26473">49.92%</td><td data-matchup="dire_second" data-wins="13015" data-games="26449">49.21%</td></tr>
+                  <tr data-year="2016"><th scope="row">2016</th><td data-matchup="radiant_first" data-wins="459" data-games="865">53.06%</td><td data-matchup="radiant_second" data-wins="246" data-games="575">42.78%</td><td data-matchup="dire_first" data-wins="329" data-games="575">57.22%</td><td data-matchup="dire_second" data-wins="406" data-games="865">46.94%</td></tr>
+                  <tr data-year="2017"><th scope="row">2017</th><td data-matchup="radiant_first" data-wins="445" data-games="822">54.14%</td><td data-matchup="radiant_second" data-wins="512" data-games="1079">47.45%</td><td data-matchup="dire_first" data-wins="567" data-games="1079">52.55%</td><td data-matchup="dire_second" data-wins="377" data-games="822">45.86%</td></tr>
+                  <tr data-year="2018"><th scope="row">2018</th><td data-matchup="radiant_first" data-wins="395" data-games="729">54.18%</td><td data-matchup="radiant_second" data-wins="616" data-games="1209">50.95%</td><td data-matchup="dire_first" data-wins="593" data-games="1209">49.05%</td><td data-matchup="dire_second" data-wins="334" data-games="729">45.82%</td></tr>
+                  <tr data-year="2019"><th scope="row">2019</th><td data-matchup="radiant_first" data-wins="637" data-games="1228">51.87%</td><td data-matchup="radiant_second" data-wins="895" data-games="1707">52.43%</td><td data-matchup="dire_first" data-wins="812" data-games="1707">47.57%</td><td data-matchup="dire_second" data-wins="591" data-games="1228">48.13%</td></tr>
+                  <tr data-year="2020"><th scope="row">2020</th><td data-matchup="radiant_first" data-wins="1366" data-games="2627">52.00%</td><td data-matchup="radiant_second" data-wins="1735" data-games="3398">51.06%</td><td data-matchup="dire_first" data-wins="1663" data-games="3398">48.94%</td><td data-matchup="dire_second" data-wins="1261" data-games="2627">48.00%</td></tr>
+                  <tr data-year="2021"><th scope="row">2021</th><td data-matchup="radiant_first" data-wins="1311" data-games="2538">51.65%</td><td data-matchup="radiant_second" data-wins="981" data-games="1917">51.17%</td><td data-matchup="dire_first" data-wins="936" data-games="1917">48.83%</td><td data-matchup="dire_second" data-wins="1227" data-games="2538">48.35%</td></tr>
+                  <tr data-year="2022"><th scope="row">2022</th><td data-matchup="radiant_first" data-wins="1958" data-games="4118">47.55%</td><td data-matchup="radiant_second" data-wins="1016" data-games="2093">48.54%</td><td data-matchup="dire_first" data-wins="1077" data-games="2093">51.46%</td><td data-matchup="dire_second" data-wins="2160" data-games="4118">52.45%</td></tr>
+                  <tr data-year="2023"><th scope="row">2023</th><td data-matchup="radiant_first" data-wins="2720" data-games="5384">50.52%</td><td data-matchup="radiant_second" data-wins="1963" data-games="4031">48.70%</td><td data-matchup="dire_first" data-wins="2068" data-games="4031">51.30%</td><td data-matchup="dire_second" data-wins="2664" data-games="5384">49.48%</td></tr>
+                  <tr data-year="2024"><th scope="row">2024</th><td data-matchup="radiant_first" data-wins="1800" data-games="3573">50.38%</td><td data-matchup="radiant_second" data-wins="1961" data-games="3988">49.17%</td><td data-matchup="dire_first" data-wins="2027" data-games="3988">50.83%</td><td data-matchup="dire_second" data-wins="1773" data-games="3573">49.62%</td></tr>
+                  <tr data-year="2025"><th scope="row">2025</th><td data-matchup="radiant_first" data-wins="1932" data-games="3761">51.37%</td><td data-matchup="radiant_second" data-wins="2744" data-games="5336">51.42%</td><td data-matchup="dire_first" data-wins="2592" data-games="5336">48.58%</td><td data-matchup="dire_second" data-wins="1829" data-games="3761">48.63%</td></tr>
+                  <tr data-year="2026"><th scope="row">2026 (partial)</th><td data-matchup="radiant_first" data-wins="411" data-games="804">51.12%</td><td data-matchup="radiant_second" data-wins="588" data-games="1140">51.58%</td><td data-matchup="dire_first" data-wins="552" data-games="1140">48.42%</td><td data-matchup="dire_second" data-wins="393" data-games="804">48.88%</td></tr>
+                </tbody>
+                <!-- /draft-order:side-tables -->
+              </table>
+              <p class="source-links"><a href="data/draft-order.csv" download>Download wins, games and rates by side (CSV)</a></p>
+            </details>
+          </section>
           <details class="draft-years" id="draft-counts">
             <summary>Compare draft win rates by year</summary>
             <div class="annual-table">
