@@ -35,7 +35,8 @@ function revealLinkedDetails() {
   const replacements = {
     scheduling: "ti-comebacks", "time-budget": "ti-comebacks", "scheduling-method": "ti-comebacks",
     "match-trends": "prize-pool", sponsorship: "annual-trends", method: "annual-trends",
-    "duplicate-check": "annual-counts", "annual-method": "annual-counts", draft: "starting-side"
+    "duplicate-check": "annual-counts", "annual-method": "annual-counts", draft: "starting-side",
+    "replay-check": "ti-comebacks", "recovered-games": "ti-comebacks"
   };
   const replacement = Object.hasOwn(replacements, id) ? replacements[id] : null;
   const target = byId(replacement || id);
@@ -49,3 +50,20 @@ function revealLinkedDetails() {
 }
 window.addEventListener("hashchange", revealLinkedDetails);
 revealLinkedDetails();
+
+const characterYears = byId("character-years");
+if (characterYears) {
+  const table = byId("character-rates");
+  function showCharacterYears() {
+    const {value, dataset} = characterYears.selectedOptions[0];
+    for (const body of table.tBodies) body.hidden = body.dataset.endYear !== value;
+    for (const heading of table.querySelectorAll("[data-year-label]")) {
+      heading.textContent = dataset[heading.dataset.yearLabel];
+    }
+    byId("character-result").textContent = dataset.result;
+    byId("character-sample").textContent = dataset.sample;
+  }
+  characterYears.addEventListener("change", showCharacterYears);
+  showCharacterYears();
+  byId("character-year-control").hidden = false;
+}

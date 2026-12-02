@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore 211,051 professional Dota 2 games, including year-by-year comebacks and prize pools at The International from 2016 to 2026.">
   <title>Dota 2 Competitive Analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=replay-review-1">
-  <script src="app.js?v=international-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=character-trends-1">
+  <script src="app.js?v=character-trends-1" defer></script>
   <script src="annual.js?v=section-order-1" defer></script>
 </head>
 <body>
@@ -21,6 +21,7 @@
         <a href="#starting-side">Starting side</a>
         <a href="#comebacks">Big comebacks</a>
         <a href="#ti-comebacks">Championship comebacks</a>
+        <a href="#character-trends">Character trends</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">GitHub</a>
       </nav>
     </div>
@@ -29,7 +30,7 @@
     <header class="hero">
       <p class="eyebrow">Competitive esports <span aria-hidden="true">/</span> Jan 2016 – Sep 2026</p>
       <h1>Dota 2 Competitive Analysis</h1>
-      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. Follow the world championship’s prize pool, compare the two starting sides, and see how often teams overcame a big deficit.</p>
+      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. Track championship prize money, compare starting sides, and explore comebacks and character win rates.</p>
     </header>
     <section class="edition-section prize-section" id="prize-pool" aria-labelledby="prize-title">
       <div class="edition-layout">
@@ -143,7 +144,6 @@
           <p class="edition-stat">10 <span>confirmed comebacks</span></p>
           <p>I could check the full gold history for <strong>1,706 of 1,726 games</strong>. The highest count was <strong>4 in 2026</strong>.</p>
           <!-- /ti:comeback-summary -->
-          <p class="source-links"><a href="#replay-check">How I checked the missing games</a></p>
         </div>
         <div class="edition-table-wrap">
           <table class="edition-table" id="ti-counts">
@@ -167,47 +167,6 @@
           </table>
         </div>
       </div>
-      <section class="replay-check" id="replay-check" aria-labelledby="replay-title">
-        <h3 id="replay-title">How I checked the missing games</h3>
-        <!-- ti:replay-summary -->
-        <p>The Kaggle archive lacked a complete gold history for <strong>35 of 1,726 championship games</strong>. I matched those games to OpenDota replays by match ID. I added up the gold for each team’s five players and checked that the difference matched the replay graph at every full minute.</p>
-        <dl class="replay-counts">
-          <div><dt>Complete in the archive</dt><dd>1,691</dd></div>
-          <div class="recovered"><dt>Recovered from replays</dt><dd>15</dd></div>
-          <div><dt>Still incomplete</dt><dd>20</dd></div>
-        </dl>
-        <p><strong>Coverage went from 98.0% to 98.8%.</strong> The replays added no comebacks to the 10 already confirmed. Games with incomplete records have unknown comeback status.</p>
-        <!-- /ti:replay-summary -->
-        <details class="annual-detail" id="recovered-games">
-          <summary>Inspect the recovered games and their replay graphs</summary>
-          <!-- ti:replay-example -->
-          <p class="note">Among the games I recovered, the largest deficit a winning team faced was <a href="https://www.opendota.com/matches/3356371427/graphs">6,239 gold in 2017</a>. A major comeback requires a deficit of more than 20,000 gold.</p>
-          <!-- /ti:replay-example -->
-          <table class="game-list">
-            <caption class="replay-caption">Years link to tournament records. Match IDs link to replay graphs.</caption>
-            <thead><tr><th scope="col">Year</th><th scope="col">Match ID</th><th scope="col">Winner’s largest deficit</th></tr></thead>
-            <tbody>
-              <!-- ti:replay-rows -->
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3356371427/graphs" aria-label="Replay graph for 2017 game 3356371427">3356371427</a></th><td>6,239 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3353901258/graphs" aria-label="Replay graph for 2017 game 3353901258">3353901258</a></th><td>5,318 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4065017593/graphs" aria-label="Replay graph for 2018 game 4065017593">4065017593</a></th><td>3,715 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4062098361/graphs" aria-label="Replay graph for 2018 game 4062098361">4062098361</a></th><td>2,320 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/4664/matches" aria-label="2016 championship match records">2016</a></td><th scope="row"><a href="https://www.opendota.com/matches/2551542175/graphs" aria-label="Replay graph for 2016 game 2551542175">2551542175</a></th><td>1,205 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3367897602/graphs" aria-label="Replay graph for 2017 game 3367897602">3367897602</a></th><td>1,012 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3357885749/graphs" aria-label="Replay graph for 2017 game 3357885749">3357885749</a></th><td>640 gold</td></tr>
-              <tr><td><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=16935" aria-label="2024 championship match records">2024</a></td><th scope="row"><a href="https://www.opendota.com/matches/7930252755/graphs" aria-label="Replay graph for 2024 game 7930252755">7930252755</a></th><td>437 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4061858332/graphs" aria-label="Replay graph for 2018 game 4061858332">4061858332</a></th><td>298 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4070423361/graphs" aria-label="Replay graph for 2018 game 4070423361">4070423361</a></th><td>227 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3352140562/graphs" aria-label="Replay graph for 2017 game 3352140562">3352140562</a></th><td>174 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3354058128/graphs" aria-label="Replay graph for 2017 game 3354058128">3354058128</a></th><td>0 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3364162010/graphs" aria-label="Replay graph for 2017 game 3364162010">3364162010</a></th><td>0 gold</td></tr>
-              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3367983348/graphs" aria-label="Replay graph for 2017 game 3367983348">3367983348</a></th><td>0 gold</td></tr>
-              <tr><td><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=16935" aria-label="2024 championship match records">2024</a></td><th scope="row"><a href="https://www.opendota.com/matches/7931767717/graphs" aria-label="Replay graph for 2024 game 7931767717">7931767717</a></th><td>0 gold</td></tr>
-              <!-- /ti:replay-rows -->
-            </tbody>
-          </table>
-        </details>
-      </section>
       <details class="annual-detail edition-detail" id="ti-games">
         <summary>See the comeback games and their gold graphs</summary>
         <table class="game-list">
@@ -233,6 +192,172 @@
       <div class="source-links">
         <a href="data/international-games.csv" download>Download the game records (CSV)</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/international.py">Data sources and analysis code</a>
+      </div>
+    </section>
+    <section class="edition-section character-section" id="character-trends" aria-labelledby="character-title">
+      <h2 id="character-title">Did more popular characters win more often?</h2>
+      <!-- character:ranking -->
+      <p>These ten had the largest increases in pick rate from 2024 to 2025 among the 124 characters played in both years. The comparison covers <strong>53,250 professional games</strong> with two identified teams and all ten character choices recorded.</p>
+      <!-- /character:ranking -->
+      <p class="character-definitions"><strong>Pick rate</strong> is the share of games in which either team chose the character. <strong>Win rate</strong> is the share of those games won by the team that chose it.</p>
+      <div class="character-toolbar">
+        <label class="band-control" id="character-year-control" hidden>Compare years
+          <select id="character-years">
+            <!-- character:options -->
+            <option value="2017" data-first="2016" data-last="2017" data-result="3 of 9 characters picked in both years had a lower win rate in 2017." data-sample="6,656 eligible games in 2016 and 8,081 in 2017.">2016 to 2017</option>
+            <option value="2018" data-first="2017" data-last="2018" data-result="6 of 9 characters picked in both years had a lower win rate in 2018." data-sample="8,081 eligible games in 2017 and 8,318 in 2018.">2017 to 2018</option>
+            <option value="2019" data-first="2018" data-last="2019" data-result="6 of 9 characters picked in both years had a lower win rate in 2019." data-sample="8,318 eligible games in 2018 and 14,651 in 2019.">2018 to 2019</option>
+            <option value="2020" data-first="2019" data-last="2020" data-result="6 of 9 characters picked in both years had a lower win rate in 2020." data-sample="14,651 eligible games in 2019 and 21,064 in 2020.">2019 to 2020</option>
+            <option value="2021" data-first="2020" data-last="2021" data-result="5 of 9 characters picked in both years had a lower win rate in 2021." data-sample="21,064 eligible games in 2020 and 15,620 in 2021.">2020 to 2021</option>
+            <option value="2022" data-first="2021" data-last="2022" data-result="6 of 10 characters picked in both years had a lower win rate in 2022." data-sample="15,620 eligible games in 2021 and 20,076 in 2022.">2021 to 2022</option>
+            <option value="2023" data-first="2022" data-last="2023" data-result="3 of 10 characters picked in both years had a lower win rate in 2023." data-sample="20,076 eligible games in 2022 and 28,585 in 2023.">2022 to 2023</option>
+            <option value="2024" data-first="2023" data-last="2024" data-result="5 of 10 characters picked in both years had a lower win rate in 2024." data-sample="28,585 eligible games in 2023 and 26,651 in 2024.">2023 to 2024</option>
+            <option value="2025" data-first="2024" data-last="2025" data-result="6 of 10 characters picked in both years had a lower win rate in 2025." data-sample="26,651 eligible games in 2024 and 26,599 in 2025." selected>2024 to 2025</option>
+            <option value="2026" data-first="2025" data-last="2026" data-result="7 of 10 characters picked in both years had a lower win rate in 2026." data-sample="26,599 eligible games in 2025 and 13,140 in 2026. The 2026 sample ends September 13.">2025 to 2026 (partial)</option>
+            <!-- /character:options -->
+          </select>
+        </label>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <!-- character:reading -->
+          <p id="character-result">6 of 10 characters picked in both years had a lower win rate in 2025.</p>
+          <p class="note" id="character-sample">26,651 eligible games in 2024 and 26,599 in 2025.</p>
+          <!-- /character:reading -->
+        </div>
+      </div>
+      <table class="character-table" id="character-rates">
+        <caption class="sr-only">Pick and win rates for the ten characters, ranked by the increase in pick rate from 2024 to 2025</caption>
+        <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="2">Character</th><th scope="colgroup" colspan="2">Pick rate</th><th scope="colgroup" colspan="2">Win rate</th></tr>
+          <tr><th scope="col" data-year-label="first">2024</th><th scope="col" data-year-label="last">2025</th><th scope="col" data-year-label="first">2024</th><th scope="col" data-year-label="last">2025</th></tr>
+        </thead>
+        <!-- character:tables -->
+        <tbody data-end-year="2017" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>0.00%</td><td>0.00%</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">Jakiro</th><td>4.16%</td><td>13.22%</td><td>43.32%</td><td>47.10%<small class="character-delta rose">+3.78 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>7.74%</td><td>12.50%</td><td>52.43%</td><td>46.83%<small class="character-delta fell">−5.60 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>9.24%</td><td>16.37%</td><td>46.02%</td><td>52.23%<small class="character-delta rose">+6.21 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>12.27%</td><td>8.58%</td><td>49.69%</td><td>48.34%<small class="character-delta fell">−1.35 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>5.63%</td><td>12.11%</td><td>43.20%</td><td>46.48%<small class="character-delta rose">+3.28 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>4.00%</td><td>7.66%</td><td>50.75%</td><td>52.99%<small class="character-delta rose">+2.24 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>3.44%</td><td>11.46%</td><td>42.79%</td><td>51.08%<small class="character-delta rose">+8.29 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>6.33%</td><td>8.32%</td><td>50.36%</td><td>51.34%<small class="character-delta rose">+0.98 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>23.77%</td><td>20.53%</td><td>50.51%</td><td>48.70%<small class="character-delta fell">−1.80 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2018" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>0.00%</td><td>0.00%</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">Jakiro</th><td>13.22%</td><td>11.81%</td><td>47.10%</td><td>45.62%<small class="character-delta fell">−1.48 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>12.50%</td><td>7.39%</td><td>46.83%</td><td>49.92%<small class="character-delta rose">+3.09 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>16.37%</td><td>8.55%</td><td>52.23%</td><td>45.43%<small class="character-delta fell">−6.80 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>8.58%</td><td>7.75%</td><td>48.34%</td><td>50.23%<small class="character-delta rose">+1.89 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>12.11%</td><td>10.30%</td><td>46.48%</td><td>49.47%<small class="character-delta rose">+3.00 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>7.66%</td><td>4.54%</td><td>52.99%</td><td>52.91%<small class="character-delta fell">−0.08 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>11.46%</td><td>12.79%</td><td>51.08%</td><td>50.56%<small class="character-delta fell">−0.52 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>8.32%</td><td>16.42%</td><td>51.34%</td><td>50.29%<small class="character-delta fell">−1.05 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>20.53%</td><td>15.99%</td><td>48.70%</td><td>48.57%<small class="character-delta fell">−0.13 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2019" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>0.00%</td><td>0.00%</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">Jakiro</th><td>11.81%</td><td>11.34%</td><td>45.62%</td><td>53.01%<small class="character-delta rose">+7.39 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>7.39%</td><td>7.79%</td><td>49.92%</td><td>47.37%<small class="character-delta fell">−2.55 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>8.55%</td><td>7.45%</td><td>45.43%</td><td>49.63%<small class="character-delta rose">+4.20 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>7.75%</td><td>10.37%</td><td>50.23%</td><td>49.28%<small class="character-delta fell">−0.96 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>10.30%</td><td>4.38%</td><td>49.47%</td><td>46.33%<small class="character-delta fell">−3.14 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>4.54%</td><td>12.50%</td><td>52.91%</td><td>52.65%<small class="character-delta fell">−0.26 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>12.79%</td><td>17.00%</td><td>50.56%</td><td>49.98%<small class="character-delta fell">−0.58 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>16.42%</td><td>6.48%</td><td>50.29%</td><td>49.00%<small class="character-delta fell">−1.29 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>15.99%</td><td>9.51%</td><td>48.57%</td><td>49.96%<small class="character-delta rose">+1.39 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2020" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>0.00%</td><td>0.00%</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">Jakiro</th><td>11.34%</td><td>8.29%</td><td>53.01%</td><td>48.22%<small class="character-delta fell">−4.78 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>7.79%</td><td>2.76%</td><td>47.37%</td><td>44.67%<small class="character-delta fell">−2.70 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>7.45%</td><td>14.65%</td><td>49.63%</td><td>51.70%<small class="character-delta rose">+2.07 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>10.37%</td><td>17.41%</td><td>49.28%</td><td>51.15%<small class="character-delta rose">+1.87 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>4.38%</td><td>3.07%</td><td>46.33%</td><td>43.59%<small class="character-delta fell">−2.75 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>12.50%</td><td>6.88%</td><td>52.65%</td><td>49.62%<small class="character-delta fell">−3.03 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>17.00%</td><td>4.89%</td><td>49.98%</td><td>48.10%<small class="character-delta fell">−1.87 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>6.48%</td><td>8.56%</td><td>49.00%</td><td>49.83%<small class="character-delta rose">+0.83 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>9.51%</td><td>11.32%</td><td>49.96%</td><td>48.26%<small class="character-delta fell">−1.70 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2021" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>0.00%</td><td>3.75%</td><td>—</td><td>43.86%</td></tr>
+          <tr><th scope="row">Jakiro</th><td>8.29%</td><td>6.29%</td><td>48.22%</td><td>46.84%<small class="character-delta fell">−1.38 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>2.76%</td><td>2.57%</td><td>44.67%</td><td>43.89%<small class="character-delta fell">−0.78 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>14.65%</td><td>8.92%</td><td>51.70%</td><td>49.96%<small class="character-delta fell">−1.74 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>17.41%</td><td>5.77%</td><td>51.15%</td><td>53.27%<small class="character-delta rose">+2.13 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>3.07%</td><td>6.82%</td><td>43.59%</td><td>46.01%<small class="character-delta rose">+2.42 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>6.88%</td><td>12.82%</td><td>49.62%</td><td>51.32%<small class="character-delta rose">+1.70 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>4.89%</td><td>6.70%</td><td>48.10%</td><td>47.37%<small class="character-delta fell">−0.73 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>8.56%</td><td>10.43%</td><td>49.83%</td><td>51.20%<small class="character-delta rose">+1.36 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>11.32%</td><td>9.42%</td><td>48.26%</td><td>45.75%<small class="character-delta fell">−2.51 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2022" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>3.75%</td><td>15.40%</td><td>43.86%</td><td>48.85%<small class="character-delta rose">+4.99 pts</small></td></tr>
+          <tr><th scope="row">Jakiro</th><td>6.29%</td><td>13.64%</td><td>46.84%</td><td>46.93%<small class="character-delta rose">+0.09 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>2.57%</td><td>3.93%</td><td>43.89%</td><td>50.89%<small class="character-delta rose">+7.00 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>8.92%</td><td>14.34%</td><td>49.96%</td><td>49.17%<small class="character-delta fell">−0.80 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>5.77%</td><td>6.33%</td><td>53.27%</td><td>52.76%<small class="character-delta fell">−0.52 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>6.82%</td><td>4.87%</td><td>46.01%</td><td>44.22%<small class="character-delta fell">−1.79 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>12.82%</td><td>4.85%</td><td>51.32%</td><td>48.25%<small class="character-delta fell">−3.07 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>6.70%</td><td>7.71%</td><td>47.37%</td><td>51.23%<small class="character-delta rose">+3.85 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>10.43%</td><td>7.87%</td><td>51.20%</td><td>49.37%<small class="character-delta fell">−1.83 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>9.42%</td><td>8.23%</td><td>45.75%</td><td>45.10%<small class="character-delta fell">−0.65 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2023" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>15.40%</td><td>10.51%</td><td>48.85%</td><td>49.70%<small class="character-delta rose">+0.85 pts</small></td></tr>
+          <tr><th scope="row">Jakiro</th><td>13.64%</td><td>9.15%</td><td>46.93%</td><td>48.01%<small class="character-delta rose">+1.08 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>3.93%</td><td>4.15%</td><td>50.89%</td><td>48.61%<small class="character-delta fell">−2.28 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>14.34%</td><td>9.03%</td><td>49.17%</td><td>51.84%<small class="character-delta rose">+2.67 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>6.33%</td><td>12.76%</td><td>52.76%</td><td>53.72%<small class="character-delta rose">+0.96 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>4.87%</td><td>9.43%</td><td>44.22%</td><td>50.30%<small class="character-delta rose">+6.08 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>4.85%</td><td>3.30%</td><td>48.25%</td><td>49.89%<small class="character-delta rose">+1.64 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>7.71%</td><td>2.49%</td><td>51.23%</td><td>50.91%<small class="character-delta fell">−0.31 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>7.87%</td><td>9.55%</td><td>49.37%</td><td>48.44%<small class="character-delta fell">−0.92 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>8.23%</td><td>15.45%</td><td>45.10%</td><td>49.71%<small class="character-delta rose">+4.61 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2024" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>10.51%</td><td>4.35%</td><td>49.70%</td><td>50.69%<small class="character-delta rose">+0.99 pts</small></td></tr>
+          <tr><th scope="row">Jakiro</th><td>9.15%</td><td>9.69%</td><td>48.01%</td><td>48.59%<small class="character-delta rose">+0.57 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>4.15%</td><td>3.43%</td><td>48.61%</td><td>52.19%<small class="character-delta rose">+3.58 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>9.03%</td><td>9.56%</td><td>51.84%</td><td>48.45%<small class="character-delta fell">−3.39 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>12.76%</td><td>7.88%</td><td>53.72%</td><td>53.05%<small class="character-delta fell">−0.67 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>9.43%</td><td>2.97%</td><td>50.30%</td><td>48.99%<small class="character-delta fell">−1.31 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>3.30%</td><td>4.99%</td><td>49.89%</td><td>49.59%<small class="character-delta fell">−0.31 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>2.49%</td><td>6.92%</td><td>50.91%</td><td>50.84%<small class="character-delta fell">−0.07 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>9.55%</td><td>8.07%</td><td>48.44%</td><td>51.91%<small class="character-delta rose">+3.46 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>15.45%</td><td>9.68%</td><td>49.71%</td><td>50.27%<small class="character-delta rose">+0.57 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2025">
+          <tr><th scope="row">Dawnbreaker</th><td>4.35%</td><td>12.70%</td><td>50.69%</td><td>50.07%<small class="character-delta fell">−0.62 pts</small></td></tr>
+          <tr><th scope="row">Jakiro</th><td>9.69%</td><td>18.02%</td><td>48.59%</td><td>48.91%<small class="character-delta rose">+0.33 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>3.43%</td><td>11.33%</td><td>52.19%</td><td>48.27%<small class="character-delta fell">−3.91 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>9.56%</td><td>16.76%</td><td>48.45%</td><td>50.13%<small class="character-delta rose">+1.68 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>7.88%</td><td>15.05%</td><td>53.05%</td><td>53.07%<small class="character-delta rose">+0.03 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>2.97%</td><td>10.12%</td><td>48.99%</td><td>47.92%<small class="character-delta fell">−1.07 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>4.99%</td><td>12.08%</td><td>49.59%</td><td>51.18%<small class="character-delta rose">+1.60 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>6.92%</td><td>12.62%</td><td>50.84%</td><td>49.72%<small class="character-delta fell">−1.12 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>8.07%</td><td>13.60%</td><td>51.91%</td><td>50.36%<small class="character-delta fell">−1.55 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>9.68%</td><td>15.00%</td><td>50.27%</td><td>48.81%<small class="character-delta fell">−1.46 pts</small></td></tr>
+        </tbody>
+        <tbody data-end-year="2026" hidden>
+          <tr><th scope="row">Dawnbreaker</th><td>12.70%</td><td>8.39%</td><td>50.07%</td><td>48.41%<small class="character-delta fell">−1.66 pts</small></td></tr>
+          <tr><th scope="row">Jakiro</th><td>18.02%</td><td>18.68%</td><td>48.91%</td><td>49.35%<small class="character-delta rose">+0.43 pts</small></td></tr>
+          <tr><th scope="row">Warlock</th><td>11.33%</td><td>13.83%</td><td>48.27%</td><td>47.28%<small class="character-delta fell">−1.00 pts</small></td></tr>
+          <tr><th scope="row">Queen of Pain</th><td>16.76%</td><td>14.25%</td><td>50.13%</td><td>47.33%<small class="character-delta fell">−2.81 pts</small></td></tr>
+          <tr><th scope="row">Nature&#x27;s Prophet</th><td>15.05%</td><td>4.98%</td><td>53.07%</td><td>48.62%<small class="character-delta fell">−4.45 pts</small></td></tr>
+          <tr><th scope="row">Silencer</th><td>10.12%</td><td>7.27%</td><td>47.92%</td><td>47.64%<small class="character-delta fell">−0.28 pts</small></td></tr>
+          <tr><th scope="row">Abaddon</th><td>12.08%</td><td>3.96%</td><td>51.18%</td><td>50.48%<small class="character-delta fell">−0.70 pts</small></td></tr>
+          <tr><th scope="row">Shadow Shaman</th><td>12.62%</td><td>11.80%</td><td>49.72%</td><td>50.84%<small class="character-delta rose">+1.12 pts</small></td></tr>
+          <tr><th scope="row">Terrorblade</th><td>13.60%</td><td>5.21%</td><td>50.36%</td><td>50.51%<small class="character-delta rose">+0.15 pts</small></td></tr>
+          <tr><th scope="row">Disruptor</th><td>15.00%</td><td>15.65%</td><td>48.81%</td><td>47.37%<small class="character-delta fell">−1.44 pts</small></td></tr>
+        </tbody>
+        <!-- /character:tables -->
+      </table>
+      <p class="note">Win-rate changes are in percentage points, calculated before rounding. A dash means the character had no picks that year.</p>
+      <div class="source-links">
+        <a href="data/character-rates.csv" download>Download yearly picks, wins and rates (CSV)</a>
+        <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/character_trends.py">Character analysis code</a>
       </div>
     </section>
   </main>

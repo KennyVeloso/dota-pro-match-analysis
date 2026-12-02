@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "analysis"))
 from annual_trends import SLOTS, THRESHOLD
 from international import replay_depth
-from render_international import read_rows, render, replay_evidence
+from render_international import read_rows, render
 
 DOCS = ROOT / "docs"
 
@@ -53,25 +53,6 @@ class InternationalTests(unittest.TestCase):
         with patch("international.cached_json", return_value=game):
             self.assertEqual(replay_depth(None, 42, 17, 5)[:2], (True, 24000))
             self.assertEqual(replay_depth(None, 42, 17, 9)[:2], (False, 0))
-
-    def test_replay_evidence_tracks_coverage_and_new_comebacks_separately(self):
-        games = [
-            {"gold_source": "Kaggle v257", "comeback": "1"},
-            {"gold_source": "Incomplete graph", "comeback": ""},
-            {"gold_source": "OpenDota", "year": "2024", "match_id": "10", "winner_deficit": "0", "comeback": "0"},
-            {"gold_source": "OpenDota", "year": "2017", "match_id": "11", "winner_deficit": "22000", "comeback": "1"},
-        ]
-        editions = {"2024": {"league_id": "16935"}, "2017": {"league_id": "5401"}}
-        evidence = replay_evidence(games, editions, played=4, checked=3, confirmed=2)
-        summary = " ".join(evidence["replay-summary"])
-        self.assertIn("25.0% to 75.0%", summary)
-        self.assertIn("1 of the 2 confirmed comebacks", summary)
-        self.assertIn("22,000 gold in 2017", evidence["replay-example"][0])
-        self.assertEqual(len(evidence["replay-rows"]), 2)
-        self.assertIn("/matches/11/graphs", evidence["replay-rows"][0])
-        self.assertIn("/leagues/5401/matches", evidence["replay-rows"][0])
-        self.assertIn("/matches/10/graphs", evidence["replay-rows"][1])
-        self.assertIn("league_id=16935", evidence["replay-rows"][1])
 
     def test_published_html_renders_from_the_csvs(self):
         editions = read_rows(DOCS / "data/international-editions.csv")
