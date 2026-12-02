@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#182f33">
-  <meta name="description" content="Explore how often a gold lead translated into a win across eleven seasons of professional Dota 2. An analysis by Kenny Veloso.">
+  <meta name="description" content="Explore 11 years of professional Dota 2 results and compare one team's record before and after a sponsorship renewal.">
   <title>Playing from ahead · Kenny Veloso</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -15,6 +15,7 @@
     <div class="wrap top-inner">
       <a class="author" href="https://github.com/KennyVeloso">Kenny Veloso</a>
       <nav aria-label="Main navigation">
+        <a href="#sponsorship">Sponsorship</a>
         <a href="#method">Method</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">GitHub</a>
       </nav>
@@ -24,7 +25,7 @@
     <header class="hero">
       <p class="eyebrow">Dota 2 <span aria-hidden="true">/</span> Professional matches, 2016–2026</p>
       <h1>Playing from ahead</h1>
-      <p class="deck">How often does the team with more gold win, and has that changed over the years?</p>
+      <p class="deck">How often do teams hold a lead? Explore 11 years of matches and one team’s results before and after its sponsor renewed.</p>
     </header>
     <noscript><p class="notice">Enable JavaScript to explore the chart, or <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">read the study on GitHub</a>.</p></noscript>
     <p id="error" class="notice" hidden role="alert"></p>
@@ -74,6 +75,28 @@
           </table>
         </div>
       </details>
+    </section>
+    <section class="methods" id="sponsorship" aria-labelledby="sponsorship-title">
+      <div><h2 id="sponsorship-title">Sponsorship renewal</h2></div>
+      <div class="prose">
+        <h3>How did Nouns Esports perform after its sponsor renewed?</h3>
+        <p>I matched 92 games from the dashboard’s dataset to the dates in Nouns Esports’ 2022 sponsorship records. The same five players competed in every game.</p>
+        <table class="sponsorship-table" id="sponsorship-results">
+          <caption class="sr-only">Nouns Esports’ results across two sponsorship periods in 2022</caption>
+          <thead><tr><th scope="col">Sponsorship period</th><th scope="col">Wins / games</th><th scope="col">Win rate</th></tr></thead>
+          <tbody>
+            <tr data-period="pilot"><th scope="row">Before renewal<span class="period-dates">May 4 – July 17</span></th><td>33 of 47</td><td>70.2%</td></tr>
+            <tr data-period="renewal"><th scope="row">After renewal<span class="period-dates">July 18 – Oct 31</span></th><td>22 of 45</td><td>48.9%</td></tr>
+          </tbody>
+        </table>
+        <p>Only five opponents appeared in both periods. To judge whether the renewal paid off, a sponsor would also need to compare the difficulty of the schedule and the cost of another lineup.</p>
+        <div class="source-links">
+          <a href="data/nouns-renewal-2022.csv" download>Download the 92 games (CSV)</a>
+          <a href="data/match-checkpoints.csv.gz" download>Full match data (CSV.gz)</a>
+          <a href="https://nounsdao.github.io/discourse-archive/t/proposal-nouns-esports-pod/1030/">First sponsorship report</a>
+          <a href="https://nounsdao.github.io/discourse-archive/t/nouns-esports-proposal-dota-team-extension-july-october/1712/">Renewal proposal</a>
+        </div>
+      </div>
     </section>
     <section class="methods" id="method" aria-labelledby="method-title">
       <div><h2 id="method-title">How the count works</h2></div>

@@ -89,6 +89,10 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
 .prose { max-width: 48rem; }
 .prose p + p, .prose h3 + p { margin-top: .6rem; }
 .source-links { gap: .4rem 1rem; flex-wrap: wrap; margin-top: .8rem; }
+.sponsorship-table { margin-block: 1rem; }
+.sponsorship-table th[scope="row"] { font-weight: 600; }
+.period-dates { display: block; color: var(--quiet); font-size: .85rem; font-weight: 400; }
+.sponsorship-table td:last-child { color: var(--plot); font-size: 1.15rem; font-weight: 700; }
 .draft-table { max-width: 33rem; }
 .notice { border-left: 3px solid var(--ochre); padding: .5rem .9rem; margin: 1rem 0; }
 .sr-only,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -109,7 +113,7 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
   .result { display: block; }
   .rate { margin: .2rem 0; }
   .hero { padding-block: 2.2rem; }
-  .top-inner { min-height: 3.6rem; }
+  .top-inner { min-height: 3.6rem; flex-wrap: wrap; gap: .3rem 1rem; padding-block: .45rem; }
   nav { gap: .9rem; }
   th, td { padding-inline: .25rem; }
 }
