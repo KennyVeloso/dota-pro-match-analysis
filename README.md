@@ -2,7 +2,7 @@
 
 **Did a gold lead at 20 minutes matter in every year of pro Dota 2?** Yes. The leading team won **143,808 of 192,599 eligible games (74.7%)**. The annual rate ranged from **73.2% in 2020** to **78.8% in 2016**. In the partial 2026 season it was **74.5%** through September 13.
 
-[Explore the results](https://knyvzx.github.io/dota-pro-match-analysis/) · [Download annual counts](docs/data/gold-by-year.csv) · [Download match-level checkpoints](docs/data/match-checkpoints.csv.gz) · [Source dataset, version 257](https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023/versions/257)
+[Explore the results](https://kennyveloso.github.io/dota-pro-match-analysis/) · [Download annual counts](docs/data/gold-by-year.csv) · [Download match-level checkpoints](docs/data/match-checkpoints.csv.gz) · [Source dataset, version 257](https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023/versions/257)
 
 ## How big a lead?
 
