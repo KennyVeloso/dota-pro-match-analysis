@@ -1,0 +1,12 @@
+year,held,league_id,played,checked,comebacks,prize_usd,prize_source
+2016,1,4664,159,157,0,20770460,https://www.guinnessworldrecords.com/news/2016/10/chinese-gaming-team-wins-largest-prize-for-an-esports-competition-ever-448932
+2017,1,5401,191,184,1,24787916,https://www.dota2.com/international2018/battlepass/
+2018,1,9870,195,190,0,25748460,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=9870
+2019,1,10749,193,189,2,34351362,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=10749
+2020,0,,,,,,https://www.dota2.com/newsentry/2200515455800410421
+2021,1,13256,194,194,0,40018195,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=13256
+2022,1,14268,231,231,0,18930775,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=14268
+2023,1,15728,150,149,0,3380455,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=15728
+2024,1,16935,122,121,0,2776566,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=16935
+2025,1,18324,144,144,3,2881791,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18324
+2026,1,19719,147,147,4,3906263,https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19719

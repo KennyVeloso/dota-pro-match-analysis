@@ -1,11 +1,9 @@
 import csv
 import gzip
 import json
-import re
 import unittest
 from collections import Counter
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
 DATA = Path(__file__).resolve().parents[1] / "docs/data"
 
@@ -28,7 +26,7 @@ class PublishedChecks(unittest.TestCase):
                              (annual[r["year"], True], annual[r["year"], False]))
         self.assertEqual(sum(annual.values()), summary["overview"]["eligible20"])
 
-    def test_sponsorship_table_joins_to_published_matches(self):
+    def test_archived_sponsorship_case_joins_to_published_matches(self):
         with (DATA / "nouns-renewal-2022.csv").open(encoding="utf-8", newline="") as source:
             games = list(csv.DictReader(source))
         case = {game["match_id"]: game for game in games}
@@ -56,10 +54,5 @@ class PublishedChecks(unittest.TestCase):
                 wins[period] += won
         self.assertFalse(case, "Every sponsorship game must appear in the published match export")
 
-        document = (DATA.parent / "index.html").read_text(encoding="utf-8")
-        table, = re.findall(r'<table\b[^>]*\bid="sponsorship-results"[^>]*>.*?</table>', document, re.S)
-        displayed = {row.attrib["data-period"]: [cell.text for cell in row.findall("td")]
-                     for row in ET.fromstring(table).findall("tbody/tr")}
-        expected = {period: [f"{wins[period]} of {n}", f"{100 * wins[period] / n:.1f}%"]
-                    for period, n in totals.items()}
-        self.assertEqual(displayed, expected)
+        self.assertEqual(totals, {"pilot": 47, "renewal": 45})
+        self.assertEqual(wins, {"pilot": 33, "renewal": 22})

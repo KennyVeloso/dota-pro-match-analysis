@@ -6,7 +6,15 @@ Across 200,737 professional games with complete minute-by-minute gold records, 8
 
 The Python analysis checks every whole minute against all ten player records. SQL groups each game once and calculates separate annual counts for complete gold graphs and series openers. After extracting the original archive as described below, run `python analysis/annual_trends.py work/raw work/release-v257.zip` to regenerate both charts and the example game. [Analysis code](analysis/annual_trends.py)
 
-## Would two hours be enough?
+## The International, 2016–2026
+
+I confirmed 10 wins after a team fell more than 20,000 gold behind in the world championship. There were complete gold records for 1,706 of 1,726 games across ten editions. The 2026 championship had four such wins. The reported prize pool peaked at $40,018,195 in 2021 and reached $3,906,263 in 2026. The tournament scheduled for 2020 took place in 2021. [Championship games](https://kennyveloso.github.io/dota-pro-match-analysis/#ti-comebacks) · [Prize pools and sources](https://kennyveloso.github.io/dota-pro-match-analysis/#prize-pool)
+
+For 2016–18, I used Valve’s group-stage teams and the championship dates to identify OpenDota’s event games, including tiebreakers. For later editions I used the game IDs credited to Valve’s competitive brackets. I checked gaps in the source archive against OpenDota replays with the same ten-player, minute-by-minute gold checks. Fifteen additional games had complete graphs. Empty comeback fields in the game CSV mark incomplete coverage. [Game records](docs/data/international-games.csv) · [Edition totals and prize sources](docs/data/international-editions.csv)
+
+To rebuild these two dashboard sections after extracting the source archive, run `python analysis/international.py work/raw work/release-v257.zip` and then `python analysis/render_international.py`. The renderer also works offline from the two published CSVs.
+
+## Earlier scheduling analysis
 
 A best-of-three series ends when a team wins two games. I tested whether using the length of earlier series at each tournament would work better than booking two hours for everybody. The test covered 18,603 series from January 1, 2024 through September 13, 2026.
 
@@ -23,7 +31,7 @@ The forecast looks up the 95th percentile of up to 30 completed series in the sa
 
 I joined match and team records by match ID and grouped Captain’s Mode games by tournament and series ID. Each series needed the same two teams, matching best-of-three format, consecutive non-overlapping games and a second win in its final game. Each row of the downloadable forecast includes the game IDs, actual seconds and both budgets.
 
-[Scheduling dashboard](https://kennyveloso.github.io/dota-pro-match-analysis/#scheduling) · [Series-level forecasts (CSV)](docs/data/series-scheduling.csv) · [Reproduce the forecast](analysis/scheduling.py)
+[Series-level forecasts (CSV)](docs/data/series-scheduling.csv) · [Reproduce the forecast](analysis/scheduling.py)
 
 ## Did a game count twice?
 

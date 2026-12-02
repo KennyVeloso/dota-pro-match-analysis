@@ -69,20 +69,23 @@ def winner_deficit(curve, radiant_win):
     return max(0, -min(curve) if radiant_win else max(curve))
 
 
-def read_period(raw, archive, period):
+def read_period(raw, archive, period, selected_matches=None):
     csv.field_size_limit(128 * 1024 * 1024)
     folder = raw / period
     games = {}
     for row in records(folder / "main_metadata.csv"):
         match = int(row["match_id"])
+        if selected_matches is not None and match not in selected_matches:
+            continue
         if match in games:
             raise ValueError(f"Duplicate match ID {match}")
         games[match] = (row["start_date_time"][:10], int(row["duration"]),
                         {"True": 1, "False": 0}[row["radiant_win"]])
     team_gold = defaultdict(dict)
     for row in records(folder / "radiant_gold_adv.csv"):
-        if row["gold"]:
-            samples = team_gold[int(row["match_id"])]
+        match = int(row["match_id"])
+        if match in games and row["gold"]:
+            samples = team_gold[match]
             index = int(row["minute"]) - 1
             value = float(row["gold"])
             if index < 0 or index in samples or not value.is_integer():

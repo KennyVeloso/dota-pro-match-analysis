@@ -1,6 +1,5 @@
 "use strict";
 
-// Use the same data loader, formatters and SVG helpers as the checkpoint explorer.
 function showAnnualTrends(data) {
   const years = data.years;
   const yearPicker = byId("trend-year");
