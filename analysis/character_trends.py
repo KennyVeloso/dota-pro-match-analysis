@@ -1,4 +1,4 @@
-"""Build the dashboard's character comparison from the published yearly counts.
+"""Build the dashboard's yearly and all-period character popularity rankings.
 
 To recalculate the CSV from Kaggle release 257, run
 python analysis/character_trends.py work/raw --archive work/release-v257.zip
@@ -17,9 +17,6 @@ from zipfile import ZipFile
 
 from draft import ROOT, load_matches
 from render_blocks import fill_blocks
-
-
-FIRST, LAST = 2024, 2025
 
 
 @dataclass(frozen=True)
@@ -86,53 +83,98 @@ def read_counts(path):
     return years
 
 
-def comparison_row(before, after):
-    earlier, later = before.win_rate, after.win_rate
-    change = ""
-    if earlier is not None and later is not None:
-        difference = 100 * (later - earlier)
-        direction = "fell" if difference < 0 else "rose" if difference > 0 else ""
-        sign = "−" if difference < 0 else "+" if difference > 0 else ""
-        change = f'<small class="character-delta {direction}">{sign}{float(abs(difference)):.2f} pts</small>'
-    return (f'<tr><th scope="row">{escape(after.name)}</th><td>{percent(before.pick_rate)}</td>'
-            f'<td>{percent(after.pick_rate)}</td><td>{percent(earlier)}</td><td>{percent(later)}{change}</td></tr>')
+def popularity_ranking(rows):
+    selected = [(hero, row) for hero, row in rows.items() if row.picks]
+    return sorted(selected, key=lambda item: (-item[1].picks, item[1].name.casefold(), item[0]))
+
+
+def combine_years(years):
+    picks, wins = Counter(), Counter()
+    names = {}
+    total_games = 0
+    last_date = date.min
+    for year, rows in sorted(years.items()):
+        coverage = {(r.games, r.through) for r in rows.values()}
+        if len(coverage) != 1:
+            raise ValueError(f"Inconsistent match coverage for {year}")
+        games, through = coverage.pop()
+        total_games += games
+        last_date = max(last_date, through)
+        for hero, row in rows.items():
+            picks[hero] += row.picks
+            wins[hero] += row.wins
+            names[hero] = row.name
+    return {hero: CharacterYear(name, total_games, picks[hero], wins[hero], last_date)
+            for hero, name in names.items()}
+
+
+def leader_summary(ranked, annual_firsts=None):
+    _, leader = ranked[0]
+    tied = [row.name for _, row in ranked if row.picks == leader.picks]
+    if len(tied) > 1:
+        return f'{" and ".join(tied)} shared first place with {leader.picks:,} picks each.'
+    if annual_firsts is not None:
+        first_years = sum(ranked[0][0] in firsts for firsts in annual_firsts)
+        return f"{leader.name} ranked first overall and in {first_years} of the {len(annual_firsts)} years."
+    if len(ranked) == 1:
+        return f"{leader.name} was the only character picked."
+    runner_up = ranked[1][1]
+    margin = leader.picks - runner_up.picks
+    return f"{leader.name} led {runner_up.name} by {margin:,} {'pick' if margin == 1 else 'picks'}."
 
 
 def render(page, years):
-    first, last = years[FIRST], years[LAST]
-    eligible = [hero for hero in first if first[hero].picks and hero in last and last[hero].picks]
-    ranked = sorted(eligible, key=lambda hero: (first[hero].pick_rate - last[hero].pick_rate, hero))[:10]
-    if len(ranked) < 10:
-        raise ValueError("Ten characters must have picks in both comparison years")
-    first_total, last_total = first[ranked[0]].games, last[ranked[0]].games
-    ranking = (f'<p>These ten had the largest increases in pick rate from {FIRST} to {LAST} among the '
-               f'{len(eligible)} characters played in both years. The comparison covers '
-               f'<strong>{first_total + last_total:,} professional games</strong> with two identified teams '
-               'and all ten character choices recorded.</p>')
-    options, tables, reading = [], [], []
     dates = sorted(years)
-    for start, end in zip(dates, dates[1:]):
-        baseline, current = years[start], years[end]
-        left, right = baseline[ranked[0]], current[ranked[0]]
-        comparable = [hero for hero in ranked if baseline[hero].picks and current[hero].picks]
-        lower = sum(current[hero].win_rate < baseline[hero].win_rate for hero in comparable)
-        result = f"{lower} of {len(comparable)} characters picked in both years had a lower win rate in {end}."
-        sample = f"{left.games:,} eligible games in {start} and {right.games:,} in {end}."
-        partial = end == dates[-1] and right.through < date(end, 12, 31)
-        label = f"{start} to {end}"
-        if partial:
-            label += " (partial)"
-            sample += f" The {end} sample ends {right.through:%B} {right.through.day}."
-        default = (start, end) == (FIRST, LAST)
-        options.append(f'<option value="{end}" data-first="{start}" data-last="{end}" data-result="{escape(result)}" '
-                       f'data-sample="{escape(sample)}"{" selected" if default else ""}>{label}</option>')
-        tables.append(f'<tbody data-end-year="{end}"{"" if default else " hidden"}>')
-        tables.extend("  " + comparison_row(baseline[hero], current[hero]) for hero in ranked)
-        tables.append("</tbody>")
-        if default:
+    if not dates:
+        raise ValueError("No character data to rank")
+    pooled = combine_years(years)
+    all_ranked = popularity_ranking(pooled)
+    annual_rankings = {year: popularity_ranking(years[year]) for year in dates}
+    if not all_ranked or not all(annual_rankings.values()):
+        raise ValueError("Each period needs at least one recorded pick")
+
+    annual_firsts = [{hero for hero, row in ranked if row.picks == ranked[0][1].picks}
+                     for ranked in annual_rankings.values()]
+    summary = leader_summary(all_ranked, annual_firsts)
+    options = []
+    for index, period in enumerate(["all", *dates]):
+        combined = period == "all"
+        ranked = all_ranked if combined else annual_rankings[period]
+        coverage = ranked[0][1]
+        label = "All years" if combined else str(period)
+        result = summary if combined else leader_summary(ranked)
+        sample = f"{len(ranked)} characters picked across {coverage.games:,} eligible matches."
+        if (combined or period == dates[-1]) and coverage.through < date(dates[-1], 12, 31):
+            sample += f" The {dates[-1]} sample ends {coverage.through:%B} {coverage.through.day}."
+            if not combined:
+                label += " (partial)"
+        options.append(f'<option value="{period}" data-index="{index}" data-games="{coverage.games}" '
+                       f'data-result="{escape(result)}" data-sample="{escape(sample)}"'
+                       f'{" selected" if combined else ""}>{label}</option>')
+        if combined:
             reading = [f'<p id="character-result">{escape(result)}</p>',
                        f'<p class="note" id="character-sample">{escape(sample)}</p>']
-    return fill_blocks(page, "character", {"ranking": [ranking], "options": options, "reading": reading, "tables": tables})
+
+    table = ['<tbody id="character-rows">']
+    previous = None
+    for position, (hero, row) in enumerate(all_ranked, 1):
+        if row.picks != previous:
+            rank = position
+        previous = row.picks
+        picks = [row.picks]
+        wins = [row.wins]
+        for year in dates:
+            item = years[year].get(hero)
+            picks.append(item.picks if item else 0)
+            wins.append(item.wins if item else 0)
+        rate = percent(row.pick_rate)
+        table.append(f'  <tr data-hero="{hero}" data-picks="{",".join(map(str, picks))}" '
+                     f'data-wins="{",".join(map(str, wins))}"><td>{rank}</td><th scope="row">{escape(row.name)}</th>'
+                     f'<td>{row.picks:,}</td><td><span class="character-pick-rate">'
+                     f'<span class="edition-track" aria-hidden="true"><span style="width:{rate}"></span></span>'
+                     f'<span>{rate}</span></span></td><td>{percent(row.win_rate)}</td></tr>')
+    table.append("</tbody>")
+    return fill_blocks(page, "character", {"options": options, "reading": reading, "tables": table})
 
 
 if __name__ == "__main__":

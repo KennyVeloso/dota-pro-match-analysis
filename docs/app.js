@@ -53,17 +53,50 @@ revealLinkedDetails();
 
 const characterYears = byId("character-years");
 if (characterYears) {
-  const table = byId("character-rates");
-  function showCharacterYears() {
-    const {value, dataset} = characterYears.selectedOptions[0];
-    for (const body of table.tBodies) body.hidden = body.dataset.endYear !== value;
-    for (const heading of table.querySelectorAll("[data-year-label]")) {
-      heading.textContent = dataset[heading.dataset.yearLabel];
+  const body = byId("character-rows");
+  const limit = byId("character-limit");
+  const rates = new Intl.NumberFormat("en-US", {style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const characters = Array.from(body.rows, row => ({
+    row,
+    name: row.cells[1].textContent.toLowerCase(),
+    picks: row.dataset.picks.split(",").map(Number),
+    wins: row.dataset.wins.split(",").map(Number)
+  }));
+
+  function showCharacterRanking() {
+    const option = characterYears.selectedOptions[0];
+    const index = Number(option.dataset.index);
+    const games = Number(option.dataset.games);
+    const ranked = characters.filter(character => character.picks[index] > 0);
+    ranked.sort((a, b) => {
+      const difference = b.picks[index] - a.picks[index];
+      if (difference) return difference;
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    });
+    let previous = 0;
+    let rank = 0;
+    const visible = [];
+    for (const [i, character] of ranked.entries()) {
+      const picks = character.picks[index];
+      if (picks !== previous) rank = i + 1;
+      if (limit.value === "10" && rank > 10) break;
+      previous = picks;
+      const cells = character.row.cells;
+      const pickRate = rates.format(picks / games);
+      cells[0].textContent = String(rank);
+      cells[2].textContent = numbers.format(picks);
+      cells[3].querySelector(".edition-track > span").style.width = pickRate;
+      cells[3].querySelector(".character-pick-rate > span:last-child").textContent = pickRate;
+      cells[4].textContent = rates.format(character.wins[index] / picks);
+      visible.push(character.row);
     }
-    byId("character-result").textContent = dataset.result;
-    byId("character-sample").textContent = dataset.sample;
+    body.replaceChildren(...visible);
+    byId("character-caption").textContent = "Characters ranked by picks, " + option.textContent;
+    byId("character-result").textContent = option.dataset.result;
+    byId("character-sample").textContent = option.dataset.sample;
   }
-  characterYears.addEventListener("change", showCharacterYears);
-  showCharacterYears();
-  byId("character-year-control").hidden = false;
+  characterYears.addEventListener("change", showCharacterRanking);
+  limit.addEventListener("change", showCharacterRanking);
+  showCharacterRanking();
+  byId("character-controls").hidden = false;
 }
