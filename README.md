@@ -1,4 +1,23 @@
-# Playing from ahead
+# Dota 2 match analysis
+
+## How much playing time should an organizer reserve?
+
+A best-of-three series ends when a team wins two games. I tested two scheduling plans on 18,603 completed series from January 1, 2024 through September 13, 2026.
+
+| Plan | Average time reserved | Series within the estimate |
+| --- | ---: | ---: |
+| Fixed slot | 130 minutes | 17,923 of 18,603 (96.3%) |
+| Tournament forecast | 120.1 minutes | 17,952 of 18,603 (96.5%) |
+
+The forecast budgeted 9.9 fewer minutes per series on average. The test measures total game-clock minutes. A production schedule would add breaks, pauses and on-air segments separately.
+
+The forecast looks up the 95th percentile of the previous 30 completed series in the same tournament. With fewer than 15 available, it uses a pooled estimate from 2016–2021. I used 2022–2023 to set the fixed slot and calibrate a common allowance for the forecast. Both plans round up to five-minute increments. Each test estimate uses only results available before that series started.
+
+I joined match and team records by match ID and grouped Captain’s Mode games by tournament and series ID. Each series needed the same two teams, matching best-of-three format, consecutive non-overlapping games and a second win in its final game. Each row of the downloadable forecast includes the game IDs, actual seconds and both budgets.
+
+[Scheduling dashboard](https://kennyveloso.github.io/dota-pro-match-analysis/#scheduling) · [Series-level forecasts (CSV)](docs/data/series-scheduling.csv) · [Reproduce the forecast](analysis/scheduling.py)
+
+## Wins from ahead and comeback rates
 
 **Did a gold lead at 20 minutes matter in every year of pro Dota 2?** Yes. The leading team won **143,808 of 192,599 eligible games (74.7%)**. The annual rate ranged from **73.2% in 2020** to **78.8% in 2016**. In the partial 2026 season it was **74.5%** through September 13.
 
@@ -67,6 +86,7 @@ python analysis/clock_audit.py work/release-v257.zip --output work/clocks --jobs
 python analysis/extract_gold.py --raw work/raw --clocks work/clocks
 python analysis/summarize.py
 python analysis/draft.py work/raw
+python analysis/scheduling.py work/raw
 ```
 
 The source spans January 2, 2016 through September 13, 2026. Kaggle lists this release under CC0. The match-level export contains derived checkpoints and outcomes; the complete source remains available from the dataset author.

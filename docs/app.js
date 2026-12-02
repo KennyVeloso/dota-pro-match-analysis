@@ -8,6 +8,7 @@ let series = [];
 let selectedYear;
 let minute = 20;
 let band = "all";
+let comebacks = false;
 
 function dateLabel(iso) {
   return dateFormat.format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
@@ -45,7 +46,8 @@ function resultText(row) {
 function mixEnabled() { return band === "all" && byId("mix").checked; }
 
 function fixedMixValue(year) {
-  return study.standardized?.find(r => r.year === year && r.minute === minute)?.rate;
+  const rate = study.standardized?.find(r => r.year === year && r.minute === minute)?.rate;
+  return comebacks && Number.isFinite(rate) ? 1 - rate : rate;
 }
 
 function selectYear(year, focus = false) {
@@ -82,7 +84,7 @@ function draw() {
   const x = year => left + (year - series[0].year) / Math.max(1, series.at(-1).year - series[0].year) * (right - left);
   const y = value => bottom - (value - minimum) / (100 - minimum) * (bottom - top);
   const svg = svgTag("svg", { viewBox: "0 0 " + width + " " + height, role: "group",
-    "aria-label": "Yearly win rate for teams leading at " + minute + " minutes. Use the left and right arrow keys to select a year." });
+    "aria-label": "Yearly win rate for teams " + (comebacks ? "behind" : "ahead") + " at " + minute + " minutes. Use the left and right arrow keys to select a year." });
   for (let tick = minimum; tick <= 100; tick += 10) {
     if (minimum < 30 && tick % 20 !== 0 && tick !== 50) continue;
     svg.append(svgTag("line", { x1: left, x2: right, y1: y(tick), y2: y(tick),
@@ -153,7 +155,11 @@ function draw() {
 function refresh() {
   minute = Number(document.querySelector("input[name=minute]:checked").value);
   band = byId("band").value;
-  const results = study.rows.filter(r => r.minute === minute && r.band === band);
+  comebacks = byId("outcome").value === "comeback";
+  const group = comebacks ? "team behind" : "team ahead";
+  const metric = comebacks ? "Comeback rate" : "Win rate";
+  const results = study.rows.filter(r => r.minute === minute && r.band === band)
+    .map(r => comebacks ? {...r, wins: r.n - r.wins} : r);
   series = study.years.map(year => results.find(r => r.year === year) || { year, n: 0, wins: 0 });
   const overall = results.find(r => r.year === 0) ||
     series.reduce((a,r) => ({ n: a.n + r.n, wins: a.wins + r.wins }), {n: 0, wins: 0});
@@ -161,23 +167,26 @@ function refresh() {
   byId("mix-key").hidden = !mixEnabled();
   byId("mix-column").hidden = !mixEnabled();
   byId("rate").textContent = percentage(overall.wins, overall.n);
-  byId("denominator").textContent = overall.n ? "The team ahead won " + numbers.format(overall.wins) +
+  byId("overall-title").textContent = metric + " across all years";
+  byId("trend-title").textContent = metric + " by year";
+  byId("wins-column").textContent = comebacks ? "Comeback wins" : "Leader wins";
+  byId("denominator").textContent = overall.n ? "The " + group + " won " + numbers.format(overall.wins) +
     " of " + numbers.format(overall.n) + " qualifying matches." : "No games in this selection.";
   const observed = series.filter(r => r.n);
   const ordered = observed.slice().sort((a,b) => a.wins/a.n - b.wins/b.n);
   if (ordered.length > 1) {
     const low = ordered[0], high = ordered.at(-1);
-    byId("annual-summary").textContent = "At " + minute + " minutes, the yearly win rate ranged from " +
+    byId("annual-summary").textContent = "At " + minute + " minutes, the yearly " + metric.toLowerCase() + " ranged from " +
       percentage(low.wins, low.n) + " in " + low.year + " to " + percentage(high.wins, high.n) + " in " + high.year + ".";
   } else {
     byId("annual-summary").textContent = "Choose when to measure the lead and how far apart the teams were.";
   }
   const majority = observed.filter(r => r.wins > r.n/2);
   byId("frequency").textContent = observed.length ?
-    "The leader won more often than it lost in " + (majority.length === observed.length ? "all " + observed.length :
+    "The " + group + " won more often than it lost in " + (majority.length === observed.length ? "all " + observed.length :
       majority.length + " of " + observed.length) + " sampled years." : "";
   const bandName = byId("band").selectedOptions[0].textContent;
-  byId("table-caption").textContent = "Yearly results at " + minute + " minutes, " + bandName;
+  byId("table-caption").textContent = metric + " by year at " + minute + " minutes, " + bandName;
   byId("year-table").replaceChildren(...series.map(row => {
     const tr = document.createElement("tr");
     const head = tag("th", row.year);
@@ -228,6 +237,31 @@ function showDraft(d) {
   byId("draft").hidden = false;
 }
 
+function showScheduling(data) {
+  const picker = byId("schedule-period");
+  for (const year of Object.keys(data.years)) {
+    picker.add(new Option(year === "2026" ? "2026 through Sep 13" : year, year));
+  }
+  function update() {
+    const row = picker.value === "all" ? data.all : data.years[picker.value];
+    byId("schedule-difference").textContent = Math.round(row.fixedMinutes - row.forecastMinutes);
+    byId("schedule-count").textContent = numbers.format(row.n) + " series tested";
+    byId("fixed-minutes").textContent = Math.round(row.fixedMinutes) + " min";
+    byId("forecast-minutes").textContent = Math.round(row.forecastMinutes) + " min";
+    byId("fixed-bar").value = row.fixedMinutes;
+    byId("forecast-bar").value = row.forecastMinutes;
+    byId("fixed-fit").textContent = percentage(row.fixedFit, row.n);
+    byId("forecast-fit").textContent = percentage(row.forecastFit, row.n);
+  }
+  picker.addEventListener("change", update);
+  update();
+  byId("schedule-filter").hidden = false;
+}
+
+getData("data/scheduling.json").then(showScheduling).catch(() => {
+  // The complete test-period comparison is already rendered in the HTML.
+  byId("schedule-filter").hidden = true;
+});
 getData("data/gold.json").then(initialize).catch(() => {
   byId("error").textContent = "The match data could not be loaded. Reload the page or open the yearly CSV below.";
   byId("error").hidden = false;

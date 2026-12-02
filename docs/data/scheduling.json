@@ -1,0 +1,34 @@
+{
+  "firstStart": "2024-01-01",
+  "lastStart": "2026-09-13",
+  "all": {
+    "n": 18603,
+    "fixedMinutes": 130.0,
+    "forecastMinutes": 120.14218136859647,
+    "fixedFit": 17923,
+    "forecastFit": 17952
+  },
+  "years": {
+    "2024": {
+      "n": 7562,
+      "fixedMinutes": 130.0,
+      "forecastMinutes": 119.5014546416292,
+      "fixedFit": 7344,
+      "forecastFit": 7317
+    },
+    "2025": {
+      "n": 9097,
+      "fixedMinutes": 130.0,
+      "forecastMinutes": 119.96977025392987,
+      "fixedFit": 8750,
+      "forecastFit": 8779
+    },
+    "2026": {
+      "n": 1944,
+      "fixedMinutes": 130.0,
+      "forecastMinutes": 123.44135802469135,
+      "fixedFit": 1829,
+      "forecastFit": 1856
+    }
+  }
+}
