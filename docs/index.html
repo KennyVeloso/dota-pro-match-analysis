@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore Kenny Veloso’s analysis of 211,051 professional Dota 2 matches, including a scheduling forecast tested on 18,603 tournament series.">
   <title>Dota 2 match analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=scheduling-1">
-  <script src="app.js?v=scheduling-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=scheduling-2">
+  <script src="app.js?v=scheduling-2" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to analysis</a>
@@ -31,8 +31,8 @@
     <section class="schedule" id="scheduling" aria-labelledby="schedule-title">
       <div class="schedule-head">
         <div class="section-intro">
-          <h2 id="schedule-title">Planning tournament playing time</h2>
-          <p>A best-of-three series can end in two games or need a third. How much playing time should an organizer set aside?</p>
+          <h2 id="schedule-title">Would two hours be enough?</h2>
+          <p>In a best-of-three, two teams play until one wins twice. I tried two ways to schedule those games. One gives every series two hours. The other sets aside more or less time based on earlier series at the same tournament.</p>
         </div>
         <label class="band-control" id="schedule-filter" hidden>Test period
           <select id="schedule-period"><option value="all">All test years</option></select>
@@ -40,35 +40,49 @@
       </div>
       <div class="schedule-panel" aria-live="polite" aria-atomic="true">
         <div class="schedule-takeaway">
-          <p class="time-gain"><span id="schedule-difference">10</span> <span>min</span></p>
-          <p>less playing time reserved per series, on average</p>
+          <p class="time-gain" id="schedule-difference">575</p>
+          <p id="schedule-direction">fewer series would have run over with the second plan</p>
           <p class="schedule-count" id="schedule-count">18,603 series tested</p>
         </div>
-        <div class="schedule-comparison">
-          <table class="schedule-table">
-            <caption class="sr-only">Scheduling estimates compared with actual playing time</caption>
-            <thead><tr><th scope="col">Scheduling approach</th><th scope="col">Average reserved</th><th scope="col">Finished within estimate</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Fixed time slot</th>
-                <td><strong id="fixed-minutes">130 min</strong><progress id="fixed-bar" value="130" max="150" aria-hidden="true"></progress></td>
-                <td id="fixed-fit">96.3%</td></tr>
-              <tr><th scope="row">Tournament forecast</th>
-                <td><strong id="forecast-minutes">120 min</strong><progress id="forecast-bar" value="120" max="150" aria-hidden="true"></progress></td>
-                <td id="forecast-fit">96.5%</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Playing time is the sum of the games in each series. Event organizers would budget separately for breaks, pauses and broadcast segments.</p>
-        </div>
+        <figure class="schedule-comparison">
+          <figcaption>Series that needed more time than their slot</figcaption>
+          <div class="schedule-bar">
+            <div><span>Two hours for every series</span><strong id="fixed-over">1,226</strong></div>
+            <progress id="fixed-bar" value="1226" max="1226" aria-hidden="true"></progress>
+          </div>
+          <div class="schedule-bar">
+            <div><span>Time based on earlier series</span><strong id="forecast-over">651</strong></div>
+            <progress id="forecast-bar" value="651" max="1226" aria-hidden="true"></progress>
+          </div>
+          <p class="note">The second plan averaged <strong id="forecast-minutes">120 minutes</strong> of playing time per series. Breaks would need extra time.</p>
+        </figure>
       </div>
-      <details class="schedule-method">
-        <summary>How the forecast was tested</summary>
-        <p>I set a target of covering 95% of series using results through 2023. The fixed plan reserved 130 minutes each time. The forecast used up to 30 completed series from the same tournament and used a historical estimate when fewer than 15 were available. Both plans rounded up to five-minute slots.</p>
-        <p>I tested the plans on later series from January 1, 2024 through September 13, 2026. Each series had two identifiable teams and a recorded second win to end the series. Only earlier results were available when making each forecast.</p>
+      <div class="schedule-example" data-series-id="1014272">
+        <h3>One real series</h3>
+        <p>On September 24, 2025, BOOM Esports and Team Aureus played three games in <strong>2 hours and 6 minutes</strong> of playing time. A two-hour slot would have run six minutes over. The second plan allowed <strong>2 hours and 10 minutes</strong>, so the games would have fit.</p>
+      </div>
+      <details class="schedule-method" id="time-budget">
+        <summary>Where the 10-minute saving comes from</summary>
+        <p>A separate comparison gave every series 130 minutes. That left enough time for 96.3% of the 18,603 series. The plan based on earlier games covered 96.5% and reserved 120 minutes on average, about 10 fewer per series.</p>
       </details>
-      <div class="source-links">
-        <a href="data/series-scheduling.csv" download>Download series forecasts (CSV)</a>
-        <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/scheduling.py">Forecast code</a>
-      </div>
+      <details class="schedule-method" id="scheduling-method">
+        <summary>How the schedules were tested</summary>
+        <p>I used results through 2023 to choose an allowance intended to cover 95% of series. The forecast looked at up to 30 completed series in each tournament. When fewer than 15 were available, it used earlier seasons. I rounded each slot up to five minutes.</p>
+        <p>The test covered completed series from January 1, 2024 through September 13, 2026. Each forecast used only results available before the series began. I added the game durations and checked whether the total exceeded the slot.</p>
+        <div class="source-links">
+          <a href="data/series-scheduling.csv" download>Download series forecasts (CSV)</a>
+          <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/scheduling.py">Forecast code</a>
+        </div>
+      </details>
+      <details class="schedule-method" id="duplicate-check">
+        <summary>Did any game count twice?</summary>
+        <p>The source match list has 211,051 rows and 211,051 distinct match IDs. The scheduling test used 44,900 distinct games across 18,603 series. Each game counted once.</p>
+        <p>The separate team table lists 72 match IDs twice. I checked those entries against the scheduling records. Of the 72 games, 22 appeared in the test, each once. The full audit also found seven repeated rows in the ability reference table, which the forecast does not use.</p>
+        <div class="source-links">
+          <a href="data/duplicate-audit.json">Full duplicate check</a>
+          <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/audit_duplicates.py">Audit code</a>
+        </div>
+      </details>
     </section>
     <noscript><p class="notice">Enable JavaScript to explore the chart, or <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">read the study on GitHub</a>.</p></noscript>
     <p id="error" class="notice" hidden role="alert"></p>

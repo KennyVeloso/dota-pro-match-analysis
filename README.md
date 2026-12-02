@@ -1,21 +1,29 @@
 # Dota 2 match analysis
 
-## How much playing time should an organizer reserve?
+## Would two hours be enough?
 
-A best-of-three series ends when a team wins two games. I tested two scheduling plans on 18,603 completed series from January 1, 2024 through September 13, 2026.
+A best-of-three series ends when a team wins two games. I tested whether using the length of earlier series at each tournament would work better than booking two hours for everybody. The test covered 18,603 series from January 1, 2024 through September 13, 2026.
 
-| Plan | Average time reserved | Series within the estimate |
+| Plan | Average playing time reserved | Series that would run over |
 | --- | ---: | ---: |
-| Fixed slot | 130 minutes | 17,923 of 18,603 (96.3%) |
-| Tournament forecast | 120.1 minutes | 17,952 of 18,603 (96.5%) |
+| Two hours for every series | 120 minutes | 1,226 of 18,603 (6.6%) |
+| Time based on earlier series | 120.1 minutes | 651 of 18,603 (3.5%) |
 
-The forecast budgeted 9.9 fewer minutes per series on average. The test measures total game-clock minutes. A production schedule would add breaks, pauses and on-air segments separately.
+The second plan would have had 575 fewer overruns. For example, on September 24, 2025, BOOM Esports and Team Aureus needed 126 minutes to play three games. The forecast allowed 130 minutes based on earlier results at that tournament. A production schedule would add time for breaks, pauses and on-air segments separately. [Game one](https://www.opendota.com/matches/8477679684) · [Game two](https://www.opendota.com/matches/8477764945) · [Game three](https://www.opendota.com/matches/8477818904)
 
-The forecast looks up the 95th percentile of the previous 30 completed series in the same tournament. With fewer than 15 available, it uses a pooled estimate from 2016–2021. I used 2022–2023 to set the fixed slot and calibrate a common allowance for the forecast. Both plans round up to five-minute increments. Each test estimate uses only results available before that series started.
+A separate test gave every series 130 minutes. That covered 17,923 series (96.3%). The tournament forecast covered 17,952 (96.5%) and reserved 9.9 fewer minutes per series on average.
+
+The forecast looks up the 95th percentile of up to 30 completed series in the same tournament. With fewer than 15 available, it uses a pooled estimate from 2016–2021. I used 2022–2023 to set the 130-minute comparison and calibrate a common allowance for the forecast. Slots round up to five-minute increments. Each test estimate uses only results available before that series started.
 
 I joined match and team records by match ID and grouped Captain’s Mode games by tournament and series ID. Each series needed the same two teams, matching best-of-three format, consecutive non-overlapping games and a second win in its final game. Each row of the downloadable forecast includes the game IDs, actual seconds and both budgets.
 
 [Scheduling dashboard](https://kennyveloso.github.io/dota-pro-match-analysis/#scheduling) · [Series-level forecasts (CSV)](docs/data/series-scheduling.csv) · [Reproduce the forecast](analysis/scheduling.py)
+
+## Did a game count twice?
+
+I checked all 233 CSV files in release 257. Its 211,051 match records have 211,051 distinct match IDs. The dashboard’s full match export contains the same IDs once each. Across the scheduling test, all 44,900 game IDs and all 18,603 tournament/series ID pairs are unique.
+
+The source team table has two records for each of 72 matches. Team names or other details differ across those records. Only 22 of these games appear in the scheduling test, each once. The player records and gold samples are unique at their respective levels of one row per player slot or sample number within a match. The ability reference table has seven extra identical rows and plays no part in the scheduling calculation. [Full audit results](docs/data/duplicate-audit.json) · [Duplicate check code](analysis/audit_duplicates.py)
 
 ## Wins from ahead and comeback rates
 
@@ -87,6 +95,7 @@ python analysis/extract_gold.py --raw work/raw --clocks work/clocks
 python analysis/summarize.py
 python analysis/draft.py work/raw
 python analysis/scheduling.py work/raw
+python analysis/audit_duplicates.py work/release-v257.zip --output docs/data/duplicate-audit.json
 ```
 
 The source spans January 2, 2016 through September 13, 2026. Kaggle lists this release under CC0. The match-level export contains derived checkpoints and outcomes; the complete source remains available from the dataset author.

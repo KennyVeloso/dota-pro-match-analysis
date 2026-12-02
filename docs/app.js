@@ -238,27 +238,40 @@ function showDraft(d) {
 }
 
 function showScheduling(data) {
+  if (!Number.isInteger(data.all.overTwoHours)) throw new Error("Scheduling comparison unavailable");
   const picker = byId("schedule-period");
   for (const year of Object.keys(data.years)) {
     picker.add(new Option(year === "2026" ? "2026 through Sep 13" : year, year));
   }
   function update() {
     const row = picker.value === "all" ? data.all : data.years[picker.value];
-    byId("schedule-difference").textContent = Math.round(row.fixedMinutes - row.forecastMinutes);
+    const forecastOver = row.n - row.forecastFit;
+    const difference = row.overTwoHours - forecastOver;
+    byId("schedule-difference").textContent = numbers.format(Math.abs(difference));
+    byId("schedule-direction").textContent = (difference >= 0 ? "fewer" : "more") +
+      " series would have run over with the second plan";
     byId("schedule-count").textContent = numbers.format(row.n) + " series tested";
-    byId("fixed-minutes").textContent = Math.round(row.fixedMinutes) + " min";
-    byId("forecast-minutes").textContent = Math.round(row.forecastMinutes) + " min";
-    byId("fixed-bar").value = row.fixedMinutes;
-    byId("forecast-bar").value = row.forecastMinutes;
-    byId("fixed-fit").textContent = percentage(row.fixedFit, row.n);
-    byId("forecast-fit").textContent = percentage(row.forecastFit, row.n);
+    byId("forecast-minutes").textContent = Math.round(row.forecastMinutes) + " minutes";
+    byId("fixed-over").textContent = numbers.format(row.overTwoHours);
+    byId("forecast-over").textContent = numbers.format(forecastOver);
+    const barMax = Math.max(row.overTwoHours, forecastOver, 1);
+    byId("fixed-bar").max = byId("forecast-bar").max = barMax;
+    byId("fixed-bar").value = row.overTwoHours;
+    byId("forecast-bar").value = forecastOver;
   }
   picker.addEventListener("change", update);
   update();
   byId("schedule-filter").hidden = false;
 }
 
-getData("data/scheduling.json").then(showScheduling).catch(() => {
+function revealLinkedDetails() {
+  const target = byId(window.location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+window.addEventListener("hashchange", revealLinkedDetails);
+revealLinkedDetails();
+
+getData("data/scheduling.json?v=2").then(showScheduling).catch(() => {
   // The complete test-period comparison is already rendered in the HTML.
   byId("schedule-filter").hidden = true;
 });

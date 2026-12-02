@@ -1,0 +1,199 @@
+{
+  "release": 257,
+  "archiveSha256": "fff6d923e3de6a8623765a91057f2043b7f7a5a182a7d680805b755912307320",
+  "csvFiles": 233,
+  "tables": {
+    "Constants.Abilities": {
+      "rows": 2803,
+      "identicalExtraRows": 7
+    },
+    "Constants.AbilitiesId": {
+      "rows": 3150,
+      "identicalExtraRows": 0
+    },
+    "Constants.AghanimHeroUpgrades": {
+      "rows": 127,
+      "identicalExtraRows": 0
+    },
+    "Constants.ChatWheel": {
+      "rows": 677,
+      "identicalExtraRows": 0
+    },
+    "Constants.GameModes": {
+      "rows": 26,
+      "identicalExtraRows": 0
+    },
+    "Constants.HeroAbilitiesAndTalents": {
+      "rows": 127,
+      "identicalExtraRows": 0
+    },
+    "Constants.HeroLore": {
+      "rows": 127,
+      "identicalExtraRows": 0
+    },
+    "Constants.Heroes": {
+      "rows": 127,
+      "identicalExtraRows": 0
+    },
+    "Constants.ItemIDs": {
+      "rows": 596,
+      "identicalExtraRows": 0
+    },
+    "Constants.Items": {
+      "rows": 26,
+      "identicalExtraRows": 0
+    },
+    "Constants.Leagues": {
+      "rows": 10099,
+      "identicalExtraRows": 0
+    },
+    "Constants.Patch": {
+      "rows": 61,
+      "identicalExtraRows": 0
+    },
+    "Constants.PatchNotes": {
+      "rows": 116,
+      "identicalExtraRows": 0
+    },
+    "Constants.Regions": {
+      "rows": 22,
+      "identicalExtraRows": 0
+    },
+    "all_word_counts": {
+      "rows": 2013154,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 203597,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0
+    },
+    "chat": {
+      "rows": 8818854,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 206621,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0
+    },
+    "cosmetics": {
+      "rows": 8568288,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 186500,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0
+    },
+    "draft_timings": {
+      "rows": 4354800,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 187669,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0,
+      "key": "match_id + order",
+      "extraRowsAtKey": 0,
+      "matchesWithRepeatedKey": 0,
+      "missingKeyRows": 0
+    },
+    "main_metadata": {
+      "rows": 211051,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 211051,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0,
+      "key": "match_id",
+      "extraRowsAtKey": 0,
+      "matchesWithRepeatedKey": 0,
+      "missingKeyRows": 0
+    },
+    "objectives": {
+      "rows": 4299057,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 207158,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0
+    },
+    "picks_bans": {
+      "rows": 4772342,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 205005,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0,
+      "key": "match_id + order",
+      "extraRowsAtKey": 0,
+      "matchesWithRepeatedKey": 0,
+      "missingKeyRows": 0
+    },
+    "players": {
+      "rows": 2071071,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 207160,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0,
+      "key": "match_id + player_slot",
+      "extraRowsAtKey": 0,
+      "matchesWithRepeatedKey": 0,
+      "missingKeyRows": 0
+    },
+    "radiant_exp_adv": {
+      "rows": 7142125,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 207110,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0,
+      "key": "match_id + minute",
+      "extraRowsAtKey": 0,
+      "matchesWithRepeatedKey": 0,
+      "missingKeyRows": 0
+    },
+    "radiant_gold_adv": {
+      "rows": 7142125,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 207110,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0,
+      "key": "match_id + minute",
+      "extraRowsAtKey": 0,
+      "matchesWithRepeatedKey": 0,
+      "missingKeyRows": 0
+    },
+    "teamfights": {
+      "rows": 1435077,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 205014,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0
+    },
+    "teams": {
+      "rows": 207232,
+      "identicalExtraRows": 0,
+      "distinctMatchIds": 207160,
+      "idsOutsideMatchList": 0,
+      "matchesWithIdenticalRows": 0,
+      "key": "match_id",
+      "extraRowsAtKey": 72,
+      "matchesWithRepeatedKey": 72,
+      "missingKeyRows": 0
+    }
+  },
+  "dashboardExports": {
+    "matchCheckpoints": {
+      "matchIdEntries": 211051,
+      "distinctMatchIds": 211051,
+      "repeatedMatchIdEntries": 0,
+      "idsOutsideMatchList": 0,
+      "sourceMatchesMissing": 0
+    },
+    "scheduling": {
+      "matchIdEntries": 44900,
+      "distinctMatchIds": 44900,
+      "repeatedMatchIdEntries": 0,
+      "idsOutsideMatchList": 0,
+      "seriesRows": 18603,
+      "distinctSeries": 18603,
+      "matchesWithRepeatedSourceTeamRows": 22
+    },
+    "sponsorship": {
+      "matchIdEntries": 92,
+      "distinctMatchIds": 92,
+      "repeatedMatchIdEntries": 0,
+      "idsOutsideMatchList": 0
+    }
+  }
+}

@@ -124,6 +124,7 @@ def forecast(series):
 
 def summarize(rows):
     return {"n": len(rows),
+            "overTwoHours": sum(r["actual_seconds"] > 7200 for r in rows),
             "fixedMinutes": sum(r["fixed_minutes"] for r in rows) / len(rows),
             "forecastMinutes": sum(r["forecast_minutes"] for r in rows) / len(rows),
             "fixedFit": sum(r["actual_seconds"] <= 60 * r["fixed_minutes"] for r in rows),

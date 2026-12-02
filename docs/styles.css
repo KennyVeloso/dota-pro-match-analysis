@@ -23,7 +23,8 @@ a { color: inherit; text-underline-offset: .23em; text-decoration-thickness: 1px
 a:hover { color: var(--plot); }
 a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
 .wrap { width: min(100% - 3rem, 67rem); margin-inline: auto; }
-.top { background: var(--surface); border-bottom: 1px solid var(--border); }
+.top { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--border); }
+main[id], section[id], details[id] { scroll-margin-top: 5rem; }
 .top-inner, nav, .source-links { display: flex; align-items: center; gap: 1.5rem; }
 .top-inner { min-height: 4.35rem; justify-content: space-between; }
 .author { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; text-decoration: none; letter-spacing: -.035em; }
@@ -102,32 +103,29 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
 .draft-table { max-width: 33rem; }
 .notice { border-left: 3px solid var(--ochre); padding: .5rem .9rem; margin: 1rem 0; }
 .sr-only,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip:focus { position: absolute; left: 1rem; top: .3rem; padding: .4rem .7rem; z-index: 2; background: var(--panel); }
+.skip:focus { position: absolute; left: 1rem; top: .3rem; padding: .4rem .7rem; z-index: 3; background: var(--panel); }
 .schedule { border-top: 2px solid var(--plot); padding-block: 1.5rem 2rem; }
 .schedule-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
 .schedule-head .section-intro { max-width: 42rem; }
 .schedule-panel { display: grid; grid-template-columns: minmax(12rem,.85fr) minmax(0,2fr); background: var(--panel); border: 1px solid var(--border); border-radius: .55rem; overflow: hidden; margin-block: 1.25rem 1rem; }
 .schedule-takeaway { padding: 1.1rem 1.4rem 1.25rem; background: var(--tint); }
 .time-gain { font: 500 clamp(3.8rem,7.5vw,6rem)/1.02 var(--serif); color: var(--plot); letter-spacing: -.06em; font-variant-numeric: lining-nums tabular-nums; }
-.time-gain span:last-child { font-size: .43em; letter-spacing: -.02em; }
 .schedule-count { font-size: .87rem; color: var(--quiet); margin-top: .85rem; }
 .schedule-comparison { min-width: 0; padding: .85rem 1.35rem; }
-.schedule-table { margin-block: 0 .65rem; table-layout: fixed; }
-.schedule-table th, .schedule-table td { padding: .65rem .45rem; text-align: left; }
-.schedule-table th:first-child, .schedule-table td:first-child { padding-left: 0; }
-.schedule-table thead th { color: var(--quiet); font-weight: 500; font-size: .83rem; line-height: 1.35; }
-.schedule-table th:first-child { width: 35%; }
-.schedule-table tbody th { font-weight: 600; }
-.schedule-table th:last-child, .schedule-table td:last-child { text-align: right; padding-right: 0; }
-.schedule-table td:last-child { font-size: 1.15rem; }
-.schedule-table tr:last-child td:last-child { color: var(--plot); }
-.schedule-table progress { width: 100%; max-width: 11rem; height: .35rem; display: block; margin-top: .4rem; border: 0; border-radius: .25rem; overflow: hidden; appearance: none; background: var(--border); color: var(--bar-color); }
-.schedule-table progress::-webkit-progress-bar { background: var(--border); }
-.schedule-table progress::-webkit-progress-value { background: var(--bar-color); }
-.schedule-table progress::-moz-progress-bar { background: var(--bar-color); }
+.schedule-comparison figcaption { font-weight: 650; }
+.schedule-bar { margin: .75rem 0; }
+.schedule-bar div { display: flex; gap: .8rem; align-items: baseline; justify-content: space-between; }
+.schedule-bar strong { font-variant-numeric: tabular-nums; }
+.schedule-bar progress { width: 100%; height: .45rem; display: block; margin-top: .32rem; border: 0; border-radius: .3rem; overflow: hidden; appearance: none; background: var(--border); color: var(--bar-color); }
+.schedule-bar progress::-webkit-progress-bar { background: var(--border); }
+.schedule-bar progress::-webkit-progress-value { background: var(--bar-color); }
+.schedule-bar progress::-moz-progress-bar { background: var(--bar-color); }
 #fixed-bar { --bar-color: #97a5bf; }
 #forecast-bar { --bar-color: var(--plot); }
-.schedule-method p { color: var(--secondary); max-width: 53rem; margin-top: .55rem; }
+.schedule-example { max-width: 53rem; margin: 1rem 0 1.25rem; }
+.schedule-example p, .schedule-method p { color: var(--secondary); max-width: 53rem; margin-top: .4rem; }
+.schedule-example p strong { color: var(--ink); }
+.schedule-method { padding: .35rem 0; }
 .schedule-comparison .note { margin: 0; }
 @media (max-width: 700px) {
   .schedule-head { align-items: start; flex-direction: column; }
@@ -147,6 +145,7 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
   .controls { gap: .75rem 1.25rem; }
 }
 @media (max-width: 400px) {
+  main[id], section[id], details[id] { scroll-margin-top: 6rem; }
   .segmented span { padding-inline: .82rem; }
   .result { display: block; }
   .rate { margin: .2rem 0; }

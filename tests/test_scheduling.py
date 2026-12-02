@@ -25,6 +25,7 @@ class SchedulingChecks(unittest.TestCase):
         for r in rows:
             games = r["match_ids"].split()
             self.assertIn(len(games), (2, 3))
+            self.assertEqual(len(games), len(set(games)))
             self.assertFalse(used.intersection(games))
             used.update(games)
             for name in ("actual_seconds", "fixed_minutes", "forecast_minutes"):
@@ -35,8 +36,12 @@ class SchedulingChecks(unittest.TestCase):
         published = json.loads((DATA / "scheduling.json").read_text())
         self.assertEqual(summarize(rows), published["all"])
         self.assertEqual({y: summarize(v) for y, v in years.items()}, published["years"])
-        self.assertEqual((len(rows), published["all"]["fixedFit"], published["all"]["forecastFit"]),
-                         (18603, 17923, 17952))
+        total = published["all"]
+        self.assertEqual((len(rows), len(used), total["overTwoHours"], total["fixedFit"], total["forecastFit"]),
+                         (18603, 44900, 1226, 17923, 17952))
+        example, = (r for r in rows if r["series_id"] == "1014272")
+        self.assertEqual((example["start_utc"][:10], example["actual_seconds"], example["forecast_minutes"]),
+                         ("2025-09-24", 126 * 60, 130))
 
     def test_unfinished_series_cannot_influence_a_forecast(self):
         def entry(i, when, seconds):
