@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore 211,051 professional Dota 2 games, including year-by-year comebacks and prize pools at The International from 2016 to 2026.">
   <title>Dota 2 Competitive Analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=character-rankings-1">
-  <script src="app.js?v=character-rankings-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=draft-order-1">
+  <script src="app.js?v=draft-order-1" defer></script>
   <script src="annual.js?v=section-order-1" defer></script>
 </head>
 <body>
@@ -20,6 +20,7 @@
         <a href="#prize-pool">Prize pool</a>
         <a href="#character-trends">Character picks</a>
         <a href="#starting-side">Starting side</a>
+        <a href="#draft-order">Draft order</a>
         <a href="#comebacks">Big comebacks</a>
         <a href="#ti-comebacks">Championship comebacks</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">GitHub</a>
@@ -30,7 +31,7 @@
     <header class="hero">
       <p class="eyebrow">Competitive esports <span aria-hidden="true">/</span> Jan 2016 – Sep 2026</p>
       <h1>Dota 2 Competitive Analysis</h1>
-      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. Track championship prize money, see which characters teams picked most, and compare starting-side win rates and comebacks.</p>
+      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. Track championship prize money, character popularity and comebacks. Compare win rates by starting side and draft order.</p>
     </header>
     <section class="edition-section prize-section" id="prize-pool" aria-labelledby="prize-title">
       <div class="edition-layout">
@@ -247,26 +248,111 @@
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/character_trends.py">Character analysis code</a>
       </div>
     </section>
-    <section class="annual" id="annual-trends" aria-label="Starting sides and comebacks by year">
+    <section class="annual" id="annual-trends" aria-label="Starting sides, draft order and comebacks by year">
       <div class="annual-panels">
         <section class="annual-panel" id="starting-side" aria-labelledby="side-title">
           <div>
             <h2 id="side-title">Did one starting side win more?</h2>
             <p class="annual-stat">50.4% <span>won by Radiant</span></p>
-            <p class="annual-copy">Radiant and Dire are the two sides of the map. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
+            <p class="annual-copy">Radiant starts in the lower-left corner of the map and Dire in the upper-right. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
           </div>
           <figure>
             <figcaption>Opening games won by Radiant</figcaption>
             <div class="annual-plot" id="side-plot"></div>
-            <p class="annual-reading" id="side-reading">Radiant won 47.9% of openers in 2022 and 51.4% in 2025.</p>
+            <p class="annual-reading" id="side-reading">Teams starting in the lower-left corner won more opening games each year from 2017 to 2021. Teams starting in the upper-right corner won more from 2022 to 2024.</p>
           </figure>
           <div class="annual-tools">
-            <label class="band-control" id="trend-year-control" hidden>Year for both charts
+            <label class="band-control" id="trend-year-control" hidden>Year for starting sides and comebacks
               <select id="trend-year"></select>
             </label>
             <span class="sr-only" role="status" id="annual-update"></span>
             <p class="note">The 2026 sample ends on September 13. The dashed line marks an even split. The records show each team’s starting side. The coin-flip choice is unrecorded.</p>
           </div>
+        </section>
+        <section class="annual-panel" id="draft-order" aria-labelledby="draft-title">
+          <div>
+            <h2 id="draft-title">Did the team with first pick win more often?</h2>
+            <p class="annual-copy">In Captain’s Mode, each team chooses five characters before the game. The team that chooses the first character has first pick. Its opponent has second pick.</p>
+          </div>
+          <div class="draft-results" id="draft-results" role="status" aria-live="polite" aria-atomic="true">
+            <!-- draft-order:summary -->
+            <div class="draft-pair">
+              <div><h3>First pick</h3><p class="draft-rate" id="draft-first-rate">50.39%</p><p id="draft-first-wins">103,058 wins</p></div>
+              <div><h3>Second pick</h3><p class="draft-rate" id="draft-second-rate">49.61%</p><p id="draft-second-wins">101,480 wins</p></div>
+            </div>
+            <div class="draft-bar" id="draft-bar" aria-hidden="true"><span id="draft-first-bar" style="width:50.3857%"></span></div>
+            <p class="draft-sample" id="draft-sample">204,538 games with a complete draft.</p>
+            <!-- /draft-order:summary -->
+          </div>
+          <div class="draft-controls" id="draft-controls" hidden>
+            <label class="band-control">Games
+              <select id="draft-scope" aria-controls="draft-results draft-year-table">
+                <option value="all">All eligible games</option>
+                <option value="openers">Best-of-three opening games</option>
+              </select>
+            </label>
+            <label class="band-control">Year
+              <select id="draft-year" aria-controls="draft-results">
+                <option value="all">All years</option>
+                <!-- draft-order:years -->
+                <option value="2016">2016</option>
+                <option value="2017">2017</option>
+                <option value="2018">2018</option>
+                <option value="2019">2019</option>
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026 (partial)</option>
+                <!-- /draft-order:years -->
+              </select>
+            </label>
+          </div>
+          <details class="draft-years" id="draft-counts">
+            <summary>Compare draft win rates by year</summary>
+            <div class="annual-table">
+              <table id="draft-year-table">
+                <caption class="sr-only" id="draft-table-caption">Draft win rates by year for all eligible games</caption>
+                <thead><tr><th scope="col">Year</th><th scope="col">Games</th><th scope="col">First pick won</th><th scope="col">Second pick won</th></tr></thead>
+                <!-- draft-order:tables -->
+                <tbody data-scope="all">
+                  <tr data-year="all" data-first="103058" data-second="101480"><th scope="row">All years</th><td>204,538</td><td>50.39%</td><td>49.61%</td></tr>
+                  <tr data-year="2016" data-first="3825" data-second="3740"><th scope="row">2016</th><td>7,565</td><td>50.56%</td><td>49.44%</td></tr>
+                  <tr data-year="2017" data-first="4490" data-second="4221"><th scope="row">2017</th><td>8,711</td><td>51.54%</td><td>48.46%</td></tr>
+                  <tr data-year="2018" data-first="4422" data-second="4351"><th scope="row">2018</th><td>8,773</td><td>50.40%</td><td>49.60%</td></tr>
+                  <tr data-year="2019" data-first="8419" data-second="8286"><th scope="row">2019</th><td>16,705</td><td>50.40%</td><td>49.60%</td></tr>
+                  <tr data-year="2020" data-first="11154" data-second="10999"><th scope="row">2020</th><td>22,153</td><td>50.35%</td><td>49.65%</td></tr>
+                  <tr data-year="2021" data-first="8281" data-second="7972"><th scope="row">2021</th><td>16,253</td><td>50.95%</td><td>49.05%</td></tr>
+                  <tr data-year="2022" data-first="10411" data-second="10725"><th scope="row">2022</th><td>21,136</td><td>49.26%</td><td>50.74%</td></tr>
+                  <tr data-year="2023" data-first="14998" data-second="14645"><th scope="row">2023</th><td>29,643</td><td>50.60%</td><td>49.40%</td></tr>
+                  <tr data-year="2024" data-first="14970" data-second="14514"><th scope="row">2024</th><td>29,484</td><td>50.77%</td><td>49.23%</td></tr>
+                  <tr data-year="2025" data-first="15000" data-second="14936"><th scope="row">2025</th><td>29,936</td><td>50.11%</td><td>49.89%</td></tr>
+                  <tr data-year="2026" data-first="7088" data-second="7091"><th scope="row">2026 (partial)</th><td>14,179</td><td>49.99%</td><td>50.01%</td></tr>
+                </tbody>
+                <tbody data-scope="openers" hidden>
+                  <tr data-year="all" data-first="26650" data-second="26272"><th scope="row">All years</th><td>52,922</td><td>50.36%</td><td>49.64%</td></tr>
+                  <tr data-year="2016" data-first="788" data-second="652"><th scope="row">2016</th><td>1,440</td><td>54.72%</td><td>45.28%</td></tr>
+                  <tr data-year="2017" data-first="1012" data-second="889"><th scope="row">2017</th><td>1,901</td><td>53.24%</td><td>46.76%</td></tr>
+                  <tr data-year="2018" data-first="988" data-second="950"><th scope="row">2018</th><td>1,938</td><td>50.98%</td><td>49.02%</td></tr>
+                  <tr data-year="2019" data-first="1449" data-second="1486"><th scope="row">2019</th><td>2,935</td><td>49.37%</td><td>50.63%</td></tr>
+                  <tr data-year="2020" data-first="3029" data-second="2996"><th scope="row">2020</th><td>6,025</td><td>50.27%</td><td>49.73%</td></tr>
+                  <tr data-year="2021" data-first="2247" data-second="2208"><th scope="row">2021</th><td>4,455</td><td>50.44%</td><td>49.56%</td></tr>
+                  <tr data-year="2022" data-first="3035" data-second="3176"><th scope="row">2022</th><td>6,211</td><td>48.86%</td><td>51.14%</td></tr>
+                  <tr data-year="2023" data-first="4788" data-second="4627"><th scope="row">2023</th><td>9,415</td><td>50.86%</td><td>49.14%</td></tr>
+                  <tr data-year="2024" data-first="3827" data-second="3734"><th scope="row">2024</th><td>7,561</td><td>50.61%</td><td>49.39%</td></tr>
+                  <tr data-year="2025" data-first="4524" data-second="4573"><th scope="row">2025</th><td>9,097</td><td>49.73%</td><td>50.27%</td></tr>
+                  <tr data-year="2026" data-first="963" data-second="981"><th scope="row">2026 (partial)</th><td>1,944</td><td>49.54%</td><td>50.46%</td></tr>
+                </tbody>
+                <!-- /draft-order:tables -->
+              </table>
+            </div>
+            <!-- draft-order:coverage -->
+            <p class="note">Draft order was verified in 52,922 of 52,924 best-of-three opening games. Each team must have five recorded character picks. Bans are skipped. The 2026 sample ends September 13. The coin-flip winner is unrecorded.</p>
+            <!-- /draft-order:coverage -->
+            <p class="source-links"><a href="data/draft-order.csv" download>Download counts and win rates (CSV)</a> <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/draft_order.py">Draft-order analysis code</a></p>
+          </details>
         </section>
         <section class="annual-panel" id="comebacks" aria-labelledby="comeback-title">
           <div>

@@ -77,6 +77,19 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
 .annual-reading { padding-top: .65rem; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
 .annual-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: .4rem 1.4rem; }
 .annual-tools .note { margin: .3rem 0; max-width: 40rem; }
+.draft-results { align-self: center; min-width: 0; }
+.draft-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-variant-numeric: tabular-nums; }
+.draft-pair > div:last-child { text-align: right; }
+.draft-pair h3 { font-weight: 650; }
+.draft-pair .draft-rate { color: var(--plot); font: 500 clamp(2.25rem, 4vw, 3.6rem)/1.12 var(--serif); letter-spacing: -.04em; }
+.draft-pair > div:last-child .draft-rate { color: var(--ochre); }
+.draft-pair p:last-child, .draft-sample { color: var(--secondary); font-size: .94rem; }
+.draft-bar { display: flex; overflow: hidden; height: .6rem; margin: .65rem 0 .45rem; background: var(--ochre); border-radius: .15rem; }
+.draft-bar span { background: var(--plot); border-right: 2px solid var(--panel); }
+.draft-controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; }
+.draft-years { grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--border); padding-top: .75rem; }
+.draft-years th, .draft-years td { font-variant-numeric: tabular-nums; }
+.draft-years tbody tr:first-child { font-weight: 650; }
 .annual-detail { padding: .65rem 0; border-top: 1px solid var(--border); }
 .annual-detail summary { padding: .2rem 0; }
 .annual-detail > p, .annual-example p { max-width: 53rem; margin-top: .6rem; color: var(--secondary); }

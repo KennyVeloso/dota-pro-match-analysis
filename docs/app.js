@@ -35,7 +35,7 @@ function revealLinkedDetails() {
   const replacements = {
     scheduling: "ti-comebacks", "time-budget": "ti-comebacks", "scheduling-method": "ti-comebacks",
     "match-trends": "prize-pool", sponsorship: "annual-trends", method: "annual-trends",
-    "duplicate-check": "annual-counts", "annual-method": "annual-counts", draft: "starting-side",
+    "duplicate-check": "annual-counts", "annual-method": "annual-counts", draft: "draft-order",
     "replay-check": "ti-comebacks", "recovered-games": "ti-comebacks"
   };
   const replacement = Object.hasOwn(replacements, id) ? replacements[id] : null;
@@ -99,4 +99,34 @@ if (characterYears) {
   limit.addEventListener("change", showCharacterRanking);
   showCharacterRanking();
   byId("character-controls").hidden = false;
+}
+
+const draftScope = byId("draft-scope");
+if (draftScope) {
+  const year = byId("draft-year");
+  const table = byId("draft-year-table");
+
+  function showDraftOrder() {
+    const scope = draftScope.value;
+    for (const body of table.tBodies) body.hidden = body.dataset.scope !== scope;
+    const group = table.querySelector("tbody:not([hidden])");
+    const row = group.querySelector('tr[data-year="' + year.value + '"]');
+    const first = Number(row.dataset.first);
+    const second = Number(row.dataset.second);
+    const games = first + second;
+    byId("draft-first-rate").textContent = row.cells[2].textContent;
+    byId("draft-second-rate").textContent = row.cells[3].textContent;
+    byId("draft-first-wins").textContent = numbers.format(first) + " wins";
+    byId("draft-second-wins").textContent = numbers.format(second) + " wins";
+    byId("draft-bar").hidden = !games;
+    byId("draft-first-bar").style.width = (games ? 100 * first / games : 0) + "%";
+    const period = year.selectedOptions[0].textContent;
+    const unit = scope === "openers" ? "best-of-three opening games" : "games";
+    byId("draft-sample").textContent = period + " · " + numbers.format(games) + " " + unit + " with a complete draft.";
+    byId("draft-table-caption").textContent = "Draft win rates by year for " + draftScope.selectedOptions[0].textContent.toLowerCase();
+  }
+  draftScope.addEventListener("change", showDraftOrder);
+  year.addEventListener("change", showDraftOrder);
+  showDraftOrder();
+  byId("draft-controls").hidden = false;
 }
