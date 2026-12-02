@@ -145,9 +145,9 @@ function showAnnualTrends(data) {
     const th = tag("th", row.year === lastYear && partial ? row.year + "*" : row.year);
     th.scope = "row";
     const paired = (wins, games) => numbers.format(wins) + " / " + numbers.format(games);
-    tr.append(th, tag("td", paired(row.comeback_wins, row.gold_games)),
-      tag("td", row.gold_games ? (1000 * row.comeback_wins / row.gold_games).toFixed(1) : "—"),
-      tag("td", paired(row.radiant_wins, row.series_openers)), tag("td", percentage(row.radiant_wins, row.series_openers)));
+    tr.append(th, tag("td", paired(row.radiant_wins, row.series_openers)),
+      tag("td", percentage(row.radiant_wins, row.series_openers)), tag("td", paired(row.comeback_wins, row.gold_games)),
+      tag("td", row.gold_games ? (1000 * row.comeback_wins / row.gold_games).toFixed(1) : "—"));
     return tr;
   }));
   byId("trend-year-control").hidden = false;
@@ -155,7 +155,7 @@ function showAnnualTrends(data) {
   byId("annual-table").hidden = false;
   yearPicker.addEventListener("change", () => {
     updateYear();
-    byId("annual-update").textContent = byId("comeback-reading").textContent + " " + byId("side-reading").textContent;
+    byId("annual-update").textContent = byId("side-reading").textContent + " " + byId("comeback-reading").textContent;
   });
   minutePicker.addEventListener("input", updateExample);
   byId("comeback-example").addEventListener("toggle", () => drawChart(charts[2]));

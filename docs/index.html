@@ -7,9 +7,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore 211,051 professional Dota 2 games, including year-by-year comebacks and prize pools at The International from 2016 to 2026.">
   <title>Dota 2 match analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=international-1">
+  <link rel="stylesheet" href="styles.css?v=section-order-1">
   <script src="app.js?v=international-1" defer></script>
-  <script src="annual.js?v=international-1" defer></script>
+  <script src="annual.js?v=section-order-1" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to analysis</a>
@@ -17,10 +17,10 @@
     <div class="wrap top-inner">
       <a class="author" href="https://kennyveloso.github.io/">Kenny Veloso</a>
       <nav aria-label="Main navigation">
-        <a href="#comebacks">Comebacks</a>
-        <a href="#starting-side">Starting side</a>
-        <a href="#ti-comebacks">The International</a>
         <a href="#prize-pool">Prize pool</a>
+        <a href="#starting-side">Starting side</a>
+        <a href="#comebacks">Big comebacks</a>
+        <a href="#ti-comebacks">Championship comebacks</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis">GitHub</a>
       </nav>
     </div>
@@ -29,37 +29,76 @@
     <header class="hero">
       <p class="eyebrow">Competitive esports <span aria-hidden="true">/</span> Jan 2016 – Sep 2026</p>
       <h1>Dota 2 match analysis</h1>
-      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. See how often teams came back, which starting side won, and how the world championship’s prize pool changed.</p>
+      <p class="deck">Explore 211,051 games of professional Dota 2, a five-on-five esport. Follow the world championship’s prize pool, compare the two starting sides, and see how often teams overcame a big deficit.</p>
     </header>
-    <section class="annual" id="annual-trends" aria-label="Comebacks and starting sides by year">
+    <section class="edition-section prize-section" id="prize-pool" aria-labelledby="prize-title">
+      <div class="edition-layout">
+        <div class="edition-intro">
+          <h2 id="prize-title">How did the championship prize pool change?</h2>
+          <p>The International is Dota 2’s world championship. Its prize pool is the total money shared among the teams, shown in U.S. dollars for each year the tournament was played.</p>
+          <!-- ti:prize-summary -->
+          <p class="edition-stat">$40.02M <span>peak prize pool in 2021</span></p>
+          <p>The pool rose from <strong>$20.77 million in 2016</strong> to its 2021 peak. It fell to $2.78 million in 2024, then reached <strong>$3.91 million in 2026</strong>.</p>
+          <!-- /ti:prize-summary -->
+        </div>
+        <div class="edition-table-wrap">
+          <table class="edition-table prize-table" id="ti-prizes">
+            <caption>Reported prize pool by year</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Prize pool (USD)</th></tr></thead>
+            <tbody>
+              <!-- ti:prize-rows -->
+              <tr data-year="2016"><th scope="row">2016</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:51.90%"></span></span><span><a href="https://www.guinnessworldrecords.com/news/2016/10/chinese-gaming-team-wins-largest-prize-for-an-esports-competition-ever-448932" aria-label="2016 prize pool, $20,770,460, source">$20,770,460</a></span></span></td></tr>
+              <tr data-year="2017"><th scope="row">2017</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:61.94%"></span></span><span><a href="https://www.dota2.com/international2018/battlepass/" aria-label="2017 prize pool, $24,787,916, source">$24,787,916</a></span></span></td></tr>
+              <tr data-year="2018"><th scope="row">2018</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:64.34%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=9870" aria-label="2018 prize pool, $25,748,460, source">$25,748,460</a></span></span></td></tr>
+              <tr data-year="2019"><th scope="row">2019</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:85.84%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=10749" aria-label="2019 prize pool, $34,351,362, source">$34,351,362</a></span></span></td></tr>
+              <tr data-year="2020"><th scope="row">2020</th><td class="edition-gap"><a href="https://www.dota2.com/newsentry/2200515455800410421">Tournament postponed to 2021</a></td></tr>
+              <tr data-year="2021"><th scope="row">2021</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:100.00%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=13256" aria-label="2021 prize pool, $40,018,195, source">$40,018,195</a></span></span></td></tr>
+              <tr data-year="2022"><th scope="row">2022</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:47.31%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=14268" aria-label="2022 prize pool, $18,930,775, source">$18,930,775</a></span></span></td></tr>
+              <tr data-year="2023"><th scope="row">2023</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:8.45%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=15728" aria-label="2023 prize pool, $3,380,455, source">$3,380,455</a></span></span></td></tr>
+              <tr data-year="2024"><th scope="row">2024</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:6.94%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=16935" aria-label="2024 prize pool, $2,776,566, source">$2,776,566</a></span></span></td></tr>
+              <tr data-year="2025"><th scope="row">2025</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:7.20%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18324" aria-label="2025 prize pool, $2,881,791, source">$2,881,791</a></span></span></td></tr>
+              <tr data-year="2026"><th scope="row">2026</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:9.76%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19719" aria-label="2026 prize pool, $3,906,263, source">$3,906,263</a></span></span></td></tr>
+              <!-- /ti:prize-rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note">Each amount links to its source. The 2016 figure comes from Guinness World Records. The remaining figures come from Valve.</p>
+      <div class="source-links"><a href="data/international-editions.csv" download>Download the annual figures (CSV)</a></div>
+    </section>
+    <section class="annual" id="annual-trends" aria-label="Starting sides and comebacks by year">
       <div class="annual-panels">
-        <section class="annual-panel" id="comebacks" aria-labelledby="comeback-title">
-          <h2 id="comeback-title">How rare is a big comeback?</h2>
-          <p class="annual-stat">1 in 240 <span>games</span></p>
-          <p class="annual-copy">Gold buys equipment. In 835 of 200,737 games with complete gold records, the winner had been more than 20,000 gold behind at some point.</p>
-          <figure>
-            <figcaption>Comebacks per 1,000 games</figcaption>
-            <div class="annual-plot" id="comeback-plot"></div>
-          </figure>
-          <p class="annual-reading" id="comeback-reading">Comebacks peaked at 5.6 per 1,000 games in 2023 and fell to 3.5 by 2025.</p>
-        </section>
         <section class="annual-panel" id="starting-side" aria-labelledby="side-title">
-          <h2 id="side-title">Did one starting side win more?</h2>
-          <p class="annual-stat">50.4% <span>won by Radiant</span></p>
-          <p class="annual-copy">Radiant and Dire are the two sides of the map. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
+          <div>
+            <h2 id="side-title">Did one starting side win more?</h2>
+            <p class="annual-stat">50.4% <span>won by Radiant</span></p>
+            <p class="annual-copy">Radiant and Dire are the two sides of the map. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
+          </div>
           <figure>
             <figcaption>Opening games won by Radiant</figcaption>
             <div class="annual-plot" id="side-plot"></div>
+            <p class="annual-reading" id="side-reading">Radiant won 47.9% of openers in 2022 and 51.4% in 2025.</p>
           </figure>
-          <p class="annual-reading" id="side-reading">Radiant won 47.9% of openers in 2022 and 51.4% in 2025.</p>
+          <div class="annual-tools">
+            <label class="band-control" id="trend-year-control" hidden>Year for both charts
+              <select id="trend-year"></select>
+            </label>
+            <span class="sr-only" role="status" id="annual-update"></span>
+            <p class="note">The 2026 sample ends on September 13. The dashed line marks an even split. The records show each team’s starting side. The coin-flip choice is unrecorded.</p>
+          </div>
         </section>
-      </div>
-      <div class="annual-tools">
-        <label class="band-control" id="trend-year-control" hidden>Inspect a year
-          <select id="trend-year"></select>
-        </label>
-        <span class="sr-only" role="status" id="annual-update"></span>
-        <p class="note">The 2026 sample ends on September 13. The dashed line marks an even split. The records show each team’s starting side. The coin-flip choice is unrecorded.</p>
+        <section class="annual-panel" id="comebacks" aria-labelledby="comeback-title">
+          <div>
+            <h2 id="comeback-title">How rare is a big comeback?</h2>
+            <p class="annual-stat">1 in 240 <span>games</span></p>
+            <p class="annual-copy">Gold buys equipment. In 835 of 200,737 games with complete gold records, the winner had been more than 20,000 gold behind at some point.</p>
+          </div>
+          <figure>
+            <figcaption>Comebacks per 1,000 games</figcaption>
+            <div class="annual-plot" id="comeback-plot"></div>
+            <p class="annual-reading" id="comeback-reading">Comebacks peaked at 5.6 per 1,000 games in 2023 and fell to 3.5 by 2025.</p>
+          </figure>
+        </section>
       </div>
       <p class="notice" id="annual-error" role="alert" hidden>The charts couldn’t load. <a href="data/annual-trends.csv">Open the yearly counts (CSV).</a></p>
       <noscript><p class="note"><a href="data/annual-trends.csv">Read both yearly trends in the downloadable CSV.</a></p></noscript>
@@ -87,8 +126,8 @@
         <summary>See the counts for every year</summary>
         <div class="annual-table" id="annual-table" hidden>
           <table>
-            <caption class="sr-only">Yearly comeback rates per 1,000 games and Radiant win rates in opening games</caption>
-            <thead><tr><th scope="col">Year</th><th scope="col">Comebacks / games</th><th scope="col">Per 1,000</th><th scope="col">Radiant wins / openers</th><th scope="col">Win rate</th></tr></thead>
+            <caption class="sr-only">Yearly Radiant win rates in opening games and comeback rates per 1,000 games</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Radiant wins / openers</th><th scope="col">Win rate</th><th scope="col">Comebacks / games</th><th scope="col">Per 1,000</th></tr></thead>
             <tbody id="annual-rows"></tbody>
           </table>
         </div>
@@ -153,41 +192,6 @@
         <a href="data/international-games.csv" download>Download the game records (CSV)</a>
         <a href="https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/international.py">Data sources and analysis code</a>
       </div>
-    </section>
-    <section class="edition-section prize-section" id="prize-pool" aria-labelledby="prize-title">
-      <div class="edition-layout">
-        <div class="edition-intro">
-          <h2 id="prize-title">How did the championship prize pool change?</h2>
-          <p>The prize pool is the total money shared among teams at The International. Each amount is in U.S. dollars for the year the tournament was played.</p>
-          <!-- ti:prize-summary -->
-          <p class="edition-stat">$40.02M <span>peak prize pool in 2021</span></p>
-          <p>The pool rose from <strong>$20.77 million in 2016</strong> to its 2021 peak. It fell to $2.78 million in 2024, then reached <strong>$3.91 million in 2026</strong>.</p>
-          <!-- /ti:prize-summary -->
-        </div>
-        <div class="edition-table-wrap">
-          <table class="edition-table prize-table" id="ti-prizes">
-            <caption>Reported prize pool by year</caption>
-            <thead><tr><th scope="col">Year</th><th scope="col">Prize pool (USD)</th></tr></thead>
-            <tbody>
-              <!-- ti:prize-rows -->
-              <tr data-year="2016"><th scope="row">2016</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:51.90%"></span></span><span><a href="https://www.guinnessworldrecords.com/news/2016/10/chinese-gaming-team-wins-largest-prize-for-an-esports-competition-ever-448932" aria-label="2016 prize pool, $20,770,460, source">$20,770,460</a></span></span></td></tr>
-              <tr data-year="2017"><th scope="row">2017</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:61.94%"></span></span><span><a href="https://www.dota2.com/international2018/battlepass/" aria-label="2017 prize pool, $24,787,916, source">$24,787,916</a></span></span></td></tr>
-              <tr data-year="2018"><th scope="row">2018</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:64.34%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=9870" aria-label="2018 prize pool, $25,748,460, source">$25,748,460</a></span></span></td></tr>
-              <tr data-year="2019"><th scope="row">2019</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:85.84%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=10749" aria-label="2019 prize pool, $34,351,362, source">$34,351,362</a></span></span></td></tr>
-              <tr data-year="2020"><th scope="row">2020</th><td class="edition-gap"><a href="https://www.dota2.com/newsentry/2200515455800410421">Tournament postponed to 2021</a></td></tr>
-              <tr data-year="2021"><th scope="row">2021</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:100.00%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=13256" aria-label="2021 prize pool, $40,018,195, source">$40,018,195</a></span></span></td></tr>
-              <tr data-year="2022"><th scope="row">2022</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:47.31%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=14268" aria-label="2022 prize pool, $18,930,775, source">$18,930,775</a></span></span></td></tr>
-              <tr data-year="2023"><th scope="row">2023</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:8.45%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=15728" aria-label="2023 prize pool, $3,380,455, source">$3,380,455</a></span></span></td></tr>
-              <tr data-year="2024"><th scope="row">2024</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:6.94%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=16935" aria-label="2024 prize pool, $2,776,566, source">$2,776,566</a></span></span></td></tr>
-              <tr data-year="2025"><th scope="row">2025</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:7.20%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18324" aria-label="2025 prize pool, $2,881,791, source">$2,881,791</a></span></span></td></tr>
-              <tr data-year="2026"><th scope="row">2026</th><td><span class="edition-value"><span class="edition-track" aria-hidden="true"><span style="width:9.76%"></span></span><span><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19719" aria-label="2026 prize pool, $3,906,263, source">$3,906,263</a></span></span></td></tr>
-              <!-- /ti:prize-rows -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <p class="note">Each amount links to its source. The 2016 figure comes from Guinness World Records. The remaining figures come from Valve.</p>
-      <div class="source-links"><a href="data/international-editions.csv" download>Download the annual figures (CSV)</a></div>
     </section>
   </main>
 </body>
