@@ -1,0 +1,1542 @@
+{
+  "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "firstDate": "2016-01-02",
+  "lastDate": "2026-09-13",
+  "overview": {
+    "matches": 211051,
+    "eligible20": 192599,
+    "wins20": 143808
+  },
+  "bands": [
+    {
+      "id": "all",
+      "label": "Any lead"
+    },
+    {
+      "id": "under1k",
+      "label": "1–999 gold"
+    },
+    {
+      "id": "1to3k",
+      "label": "1,000–2,999 gold"
+    },
+    {
+      "id": "3to5k",
+      "label": "3,000–4,999 gold"
+    },
+    {
+      "id": "5kplus",
+      "label": "5,000+ gold"
+    }
+  ],
+  "rows": [
+    {
+      "year": 0,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 89708,
+      "wins": 59944
+    },
+    {
+      "year": 0,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 32867,
+      "wins": 26579
+    },
+    {
+      "year": 0,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 12813,
+      "wins": 12040
+    },
+    {
+      "year": 0,
+      "minute": 10,
+      "band": "all",
+      "n": 201060,
+      "wins": 134552
+    },
+    {
+      "year": 0,
+      "minute": 10,
+      "band": "under1k",
+      "n": 65672,
+      "wins": 35989
+    },
+    {
+      "year": 0,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 46549,
+      "wins": 28607
+    },
+    {
+      "year": 0,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 38161,
+      "wins": 27663
+    },
+    {
+      "year": 0,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 82221,
+      "wins": 73911
+    },
+    {
+      "year": 0,
+      "minute": 20,
+      "band": "all",
+      "n": 192599,
+      "wins": 143808
+    },
+    {
+      "year": 0,
+      "minute": 20,
+      "band": "under1k",
+      "n": 25668,
+      "wins": 13627
+    },
+    {
+      "year": 0,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 17937,
+      "wins": 10756
+    },
+    {
+      "year": 0,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 16826,
+      "wins": 11589
+    },
+    {
+      "year": 0,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 81903,
+      "wins": 73534
+    },
+    {
+      "year": 0,
+      "minute": 30,
+      "band": "all",
+      "n": 126404,
+      "wins": 101093
+    },
+    {
+      "year": 0,
+      "minute": 30,
+      "band": "under1k",
+      "n": 9738,
+      "wins": 5214
+    },
+    {
+      "year": 2016,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 3061,
+      "wins": 2178
+    },
+    {
+      "year": 2016,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 1308,
+      "wins": 1151
+    },
+    {
+      "year": 2016,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 706,
+      "wins": 680
+    },
+    {
+      "year": 2016,
+      "minute": 10,
+      "band": "all",
+      "n": 7376,
+      "wins": 5295
+    },
+    {
+      "year": 2016,
+      "minute": 10,
+      "band": "under1k",
+      "n": 2301,
+      "wins": 1286
+    },
+    {
+      "year": 2016,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 1498,
+      "wins": 954
+    },
+    {
+      "year": 2016,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 1217,
+      "wins": 926
+    },
+    {
+      "year": 2016,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 3285,
+      "wins": 3059
+    },
+    {
+      "year": 2016,
+      "minute": 20,
+      "band": "all",
+      "n": 6844,
+      "wins": 5392
+    },
+    {
+      "year": 2016,
+      "minute": 20,
+      "band": "under1k",
+      "n": 844,
+      "wins": 453
+    },
+    {
+      "year": 2016,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 732,
+      "wins": 464
+    },
+    {
+      "year": 2016,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 674,
+      "wins": 499
+    },
+    {
+      "year": 2016,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 2990,
+      "wins": 2736
+    },
+    {
+      "year": 2016,
+      "minute": 30,
+      "band": "all",
+      "n": 4775,
+      "wins": 3916
+    },
+    {
+      "year": 2016,
+      "minute": 30,
+      "band": "under1k",
+      "n": 379,
+      "wins": 217
+    },
+    {
+      "year": 2017,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 3782,
+      "wins": 2747
+    },
+    {
+      "year": 2017,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 1259,
+      "wins": 1106
+    },
+    {
+      "year": 2017,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 499,
+      "wins": 491
+    },
+    {
+      "year": 2017,
+      "minute": 10,
+      "band": "all",
+      "n": 8434,
+      "wins": 5941
+    },
+    {
+      "year": 2017,
+      "minute": 10,
+      "band": "under1k",
+      "n": 2894,
+      "wins": 1597
+    },
+    {
+      "year": 2017,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 2064,
+      "wins": 1370
+    },
+    {
+      "year": 2017,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 1554,
+      "wins": 1229
+    },
+    {
+      "year": 2017,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 3328,
+      "wins": 3097
+    },
+    {
+      "year": 2017,
+      "minute": 20,
+      "band": "all",
+      "n": 8030,
+      "wins": 6269
+    },
+    {
+      "year": 2017,
+      "minute": 20,
+      "band": "under1k",
+      "n": 1084,
+      "wins": 573
+    },
+    {
+      "year": 2017,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 914,
+      "wins": 574
+    },
+    {
+      "year": 2017,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 869,
+      "wins": 635
+    },
+    {
+      "year": 2017,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 3585,
+      "wins": 3270
+    },
+    {
+      "year": 2017,
+      "minute": 30,
+      "band": "all",
+      "n": 5868,
+      "wins": 4730
+    },
+    {
+      "year": 2017,
+      "minute": 30,
+      "band": "under1k",
+      "n": 500,
+      "wins": 251
+    },
+    {
+      "year": 2018,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 3622,
+      "wins": 2537
+    },
+    {
+      "year": 2018,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 1340,
+      "wins": 1175
+    },
+    {
+      "year": 2018,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 568,
+      "wins": 550
+    },
+    {
+      "year": 2018,
+      "minute": 10,
+      "band": "all",
+      "n": 8417,
+      "wins": 5837
+    },
+    {
+      "year": 2018,
+      "minute": 10,
+      "band": "under1k",
+      "n": 2887,
+      "wins": 1575
+    },
+    {
+      "year": 2018,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 1936,
+      "wins": 1244
+    },
+    {
+      "year": 2018,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 1434,
+      "wins": 1112
+    },
+    {
+      "year": 2018,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 3442,
+      "wins": 3203
+    },
+    {
+      "year": 2018,
+      "minute": 20,
+      "band": "all",
+      "n": 7999,
+      "wins": 6192
+    },
+    {
+      "year": 2018,
+      "minute": 20,
+      "band": "under1k",
+      "n": 1187,
+      "wins": 633
+    },
+    {
+      "year": 2018,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 950,
+      "wins": 606
+    },
+    {
+      "year": 2018,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 859,
+      "wins": 579
+    },
+    {
+      "year": 2018,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 3420,
+      "wins": 3105
+    },
+    {
+      "year": 2018,
+      "minute": 30,
+      "band": "all",
+      "n": 5756,
+      "wins": 4573
+    },
+    {
+      "year": 2018,
+      "minute": 30,
+      "band": "under1k",
+      "n": 527,
+      "wins": 283
+    },
+    {
+      "year": 2019,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 6604,
+      "wins": 4629
+    },
+    {
+      "year": 2019,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 2498,
+      "wins": 2128
+    },
+    {
+      "year": 2019,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 1275,
+      "wins": 1237
+    },
+    {
+      "year": 2019,
+      "minute": 10,
+      "band": "all",
+      "n": 16118,
+      "wins": 11133
+    },
+    {
+      "year": 2019,
+      "minute": 10,
+      "band": "under1k",
+      "n": 5741,
+      "wins": 3139
+    },
+    {
+      "year": 2019,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 3729,
+      "wins": 2395
+    },
+    {
+      "year": 2019,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 2781,
+      "wins": 2043
+    },
+    {
+      "year": 2019,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 6201,
+      "wins": 5693
+    },
+    {
+      "year": 2019,
+      "minute": 20,
+      "band": "all",
+      "n": 14993,
+      "wins": 11328
+    },
+    {
+      "year": 2019,
+      "minute": 20,
+      "band": "under1k",
+      "n": 2282,
+      "wins": 1197
+    },
+    {
+      "year": 2019,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 1804,
+      "wins": 1064
+    },
+    {
+      "year": 2019,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 1539,
+      "wins": 1078
+    },
+    {
+      "year": 2019,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 5680,
+      "wins": 5065
+    },
+    {
+      "year": 2019,
+      "minute": 30,
+      "band": "all",
+      "n": 9977,
+      "wins": 7735
+    },
+    {
+      "year": 2019,
+      "minute": 30,
+      "band": "under1k",
+      "n": 954,
+      "wins": 528
+    },
+    {
+      "year": 2020,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 9658,
+      "wins": 6555
+    },
+    {
+      "year": 2020,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 3105,
+      "wins": 2527
+    },
+    {
+      "year": 2020,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 1084,
+      "wins": 1033
+    },
+    {
+      "year": 2020,
+      "minute": 10,
+      "band": "all",
+      "n": 21098,
+      "wins": 14162
+    },
+    {
+      "year": 2020,
+      "minute": 10,
+      "band": "under1k",
+      "n": 7251,
+      "wins": 4047
+    },
+    {
+      "year": 2020,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 4950,
+      "wins": 2991
+    },
+    {
+      "year": 2020,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 4047,
+      "wins": 2886
+    },
+    {
+      "year": 2020,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 8106,
+      "wins": 7191
+    },
+    {
+      "year": 2020,
+      "minute": 20,
+      "band": "all",
+      "n": 19783,
+      "wins": 14486
+    },
+    {
+      "year": 2020,
+      "minute": 20,
+      "band": "under1k",
+      "n": 2680,
+      "wins": 1418
+    },
+    {
+      "year": 2020,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 1848,
+      "wins": 1067
+    },
+    {
+      "year": 2020,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 1664,
+      "wins": 1123
+    },
+    {
+      "year": 2020,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 7567,
+      "wins": 6630
+    },
+    {
+      "year": 2020,
+      "minute": 30,
+      "band": "all",
+      "n": 12155,
+      "wins": 9377
+    },
+    {
+      "year": 2020,
+      "minute": 30,
+      "band": "under1k",
+      "n": 1076,
+      "wins": 557
+    },
+    {
+      "year": 2021,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 7285,
+      "wins": 5159
+    },
+    {
+      "year": 2021,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 2321,
+      "wins": 1999
+    },
+    {
+      "year": 2021,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 819,
+      "wins": 801
+    },
+    {
+      "year": 2021,
+      "minute": 10,
+      "band": "all",
+      "n": 16002,
+      "wins": 11030
+    },
+    {
+      "year": 2021,
+      "minute": 10,
+      "band": "under1k",
+      "n": 5577,
+      "wins": 3071
+    },
+    {
+      "year": 2021,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 3727,
+      "wins": 2402
+    },
+    {
+      "year": 2021,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 3080,
+      "wins": 2368
+    },
+    {
+      "year": 2021,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 6553,
+      "wins": 6058
+    },
+    {
+      "year": 2021,
+      "minute": 20,
+      "band": "all",
+      "n": 15471,
+      "wins": 11961
+    },
+    {
+      "year": 2021,
+      "minute": 20,
+      "band": "under1k",
+      "n": 2111,
+      "wins": 1133
+    },
+    {
+      "year": 2021,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 1523,
+      "wins": 932
+    },
+    {
+      "year": 2021,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 1451,
+      "wins": 1035
+    },
+    {
+      "year": 2021,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 7077,
+      "wins": 6422
+    },
+    {
+      "year": 2021,
+      "minute": 30,
+      "band": "all",
+      "n": 10965,
+      "wins": 8884
+    },
+    {
+      "year": 2021,
+      "minute": 30,
+      "band": "under1k",
+      "n": 914,
+      "wins": 495
+    },
+    {
+      "year": 2022,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 9900,
+      "wins": 6689
+    },
+    {
+      "year": 2022,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 3102,
+      "wins": 2522
+    },
+    {
+      "year": 2022,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 808,
+      "wins": 764
+    },
+    {
+      "year": 2022,
+      "minute": 10,
+      "band": "all",
+      "n": 20956,
+      "wins": 13899
+    },
+    {
+      "year": 2022,
+      "minute": 10,
+      "band": "under1k",
+      "n": 7146,
+      "wins": 3924
+    },
+    {
+      "year": 2022,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 4894,
+      "wins": 2974
+    },
+    {
+      "year": 2022,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 4117,
+      "wins": 2995
+    },
+    {
+      "year": 2022,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 8616,
+      "wins": 7721
+    },
+    {
+      "year": 2022,
+      "minute": 20,
+      "band": "all",
+      "n": 20413,
+      "wins": 15157
+    },
+    {
+      "year": 2022,
+      "minute": 20,
+      "band": "under1k",
+      "n": 2786,
+      "wins": 1467
+    },
+    {
+      "year": 2022,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 1978,
+      "wins": 1187
+    },
+    {
+      "year": 2022,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 1861,
+      "wins": 1242
+    },
+    {
+      "year": 2022,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 9397,
+      "wins": 8287
+    },
+    {
+      "year": 2022,
+      "minute": 30,
+      "band": "all",
+      "n": 14381,
+      "wins": 11347
+    },
+    {
+      "year": 2022,
+      "minute": 30,
+      "band": "under1k",
+      "n": 1145,
+      "wins": 631
+    },
+    {
+      "year": 2023,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 12492,
+      "wins": 8029
+    },
+    {
+      "year": 2023,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 5011,
+      "wins": 3913
+    },
+    {
+      "year": 2023,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 1956,
+      "wins": 1789
+    },
+    {
+      "year": 2023,
+      "minute": 10,
+      "band": "all",
+      "n": 27964,
+      "wins": 18361
+    },
+    {
+      "year": 2023,
+      "minute": 10,
+      "band": "under1k",
+      "n": 8505,
+      "wins": 4630
+    },
+    {
+      "year": 2023,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 6365,
+      "wins": 3782
+    },
+    {
+      "year": 2023,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 5438,
+      "wins": 3822
+    },
+    {
+      "year": 2023,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 11988,
+      "wins": 10544
+    },
+    {
+      "year": 2023,
+      "minute": 20,
+      "band": "all",
+      "n": 27143,
+      "wins": 19921
+    },
+    {
+      "year": 2023,
+      "minute": 20,
+      "band": "under1k",
+      "n": 3352,
+      "wins": 1773
+    },
+    {
+      "year": 2023,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 2416,
+      "wins": 1397
+    },
+    {
+      "year": 2023,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 2529,
+      "wins": 1704
+    },
+    {
+      "year": 2023,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 11941,
+      "wins": 10700
+    },
+    {
+      "year": 2023,
+      "minute": 30,
+      "band": "all",
+      "n": 18204,
+      "wins": 14517
+    },
+    {
+      "year": 2023,
+      "minute": 30,
+      "band": "under1k",
+      "n": 1318,
+      "wins": 716
+    },
+    {
+      "year": 2024,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 13141,
+      "wins": 8377
+    },
+    {
+      "year": 2024,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 5483,
+      "wins": 4203
+    },
+    {
+      "year": 2024,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 2301,
+      "wins": 2098
+    },
+    {
+      "year": 2024,
+      "minute": 10,
+      "band": "all",
+      "n": 29777,
+      "wins": 19442
+    },
+    {
+      "year": 2024,
+      "minute": 10,
+      "band": "under1k",
+      "n": 8852,
+      "wins": 4764
+    },
+    {
+      "year": 2024,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 6667,
+      "wins": 3938
+    },
+    {
+      "year": 2024,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 5607,
+      "wins": 3901
+    },
+    {
+      "year": 2024,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 12679,
+      "wins": 11158
+    },
+    {
+      "year": 2024,
+      "minute": 20,
+      "band": "all",
+      "n": 28585,
+      "wins": 20939
+    },
+    {
+      "year": 2024,
+      "minute": 20,
+      "band": "under1k",
+      "n": 3632,
+      "wins": 1942
+    },
+    {
+      "year": 2024,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 2333,
+      "wins": 1423
+    },
+    {
+      "year": 2024,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 2157,
+      "wins": 1457
+    },
+    {
+      "year": 2024,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 11485,
+      "wins": 10234
+    },
+    {
+      "year": 2024,
+      "minute": 30,
+      "band": "all",
+      "n": 17149,
+      "wins": 13733
+    },
+    {
+      "year": 2024,
+      "minute": 30,
+      "band": "under1k",
+      "n": 1174,
+      "wins": 619
+    },
+    {
+      "year": 2025,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 13746,
+      "wins": 8777
+    },
+    {
+      "year": 2025,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 5226,
+      "wins": 4058
+    },
+    {
+      "year": 2025,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 1959,
+      "wins": 1804
+    },
+    {
+      "year": 2025,
+      "minute": 10,
+      "band": "all",
+      "n": 30578,
+      "wins": 19907
+    },
+    {
+      "year": 2025,
+      "minute": 10,
+      "band": "under1k",
+      "n": 9647,
+      "wins": 5268
+    },
+    {
+      "year": 2025,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 7202,
+      "wins": 4382
+    },
+    {
+      "year": 2025,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 6007,
+      "wins": 4260
+    },
+    {
+      "year": 2025,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 12450,
+      "wins": 11142
+    },
+    {
+      "year": 2025,
+      "minute": 20,
+      "band": "all",
+      "n": 29450,
+      "wins": 21817
+    },
+    {
+      "year": 2025,
+      "minute": 20,
+      "band": "under1k",
+      "n": 3791,
+      "wins": 2033
+    },
+    {
+      "year": 2025,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 2247,
+      "wins": 1330
+    },
+    {
+      "year": 2025,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 2139,
+      "wins": 1499
+    },
+    {
+      "year": 2025,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 12471,
+      "wins": 11375
+    },
+    {
+      "year": 2025,
+      "minute": 30,
+      "band": "all",
+      "n": 17996,
+      "wins": 14817
+    },
+    {
+      "year": 2025,
+      "minute": 30,
+      "band": "under1k",
+      "n": 1139,
+      "wins": 613
+    },
+    {
+      "year": 2026,
+      "minute": 10,
+      "band": "1to3k",
+      "n": 6417,
+      "wins": 4267
+    },
+    {
+      "year": 2026,
+      "minute": 10,
+      "band": "3to5k",
+      "n": 2214,
+      "wins": 1797
+    },
+    {
+      "year": 2026,
+      "minute": 10,
+      "band": "5kplus",
+      "n": 838,
+      "wins": 793
+    },
+    {
+      "year": 2026,
+      "minute": 10,
+      "band": "all",
+      "n": 14340,
+      "wins": 9545
+    },
+    {
+      "year": 2026,
+      "minute": 10,
+      "band": "under1k",
+      "n": 4871,
+      "wins": 2688
+    },
+    {
+      "year": 2026,
+      "minute": 20,
+      "band": "1to3k",
+      "n": 3517,
+      "wins": 2175
+    },
+    {
+      "year": 2026,
+      "minute": 20,
+      "band": "3to5k",
+      "n": 2879,
+      "wins": 2121
+    },
+    {
+      "year": 2026,
+      "minute": 20,
+      "band": "5kplus",
+      "n": 5573,
+      "wins": 5045
+    },
+    {
+      "year": 2026,
+      "minute": 20,
+      "band": "all",
+      "n": 13888,
+      "wins": 10346
+    },
+    {
+      "year": 2026,
+      "minute": 20,
+      "band": "under1k",
+      "n": 1919,
+      "wins": 1005
+    },
+    {
+      "year": 2026,
+      "minute": 30,
+      "band": "1to3k",
+      "n": 1192,
+      "wins": 712
+    },
+    {
+      "year": 2026,
+      "minute": 30,
+      "band": "3to5k",
+      "n": 1084,
+      "wins": 738
+    },
+    {
+      "year": 2026,
+      "minute": 30,
+      "band": "5kplus",
+      "n": 6290,
+      "wins": 5710
+    },
+    {
+      "year": 2026,
+      "minute": 30,
+      "band": "all",
+      "n": 9178,
+      "wins": 7464
+    },
+    {
+      "year": 2026,
+      "minute": 30,
+      "band": "under1k",
+      "n": 612,
+      "wins": 304
+    }
+  ],
+  "standardized": [
+    {
+      "year": 2016,
+      "minute": 10,
+      "rate": 0.7052445674386296
+    },
+    {
+      "year": 2017,
+      "minute": 10,
+      "rate": 0.7106255496967063
+    },
+    {
+      "year": 2018,
+      "minute": 10,
+      "rate": 0.6957595796063891
+    },
+    {
+      "year": 2019,
+      "minute": 10,
+      "rate": 0.6924158767456432
+    },
+    {
+      "year": 2020,
+      "minute": 10,
+      "rate": 0.6788935465047463
+    },
+    {
+      "year": 2021,
+      "minute": 10,
+      "rate": 0.6989431803743793
+    },
+    {
+      "year": 2022,
+      "minute": 10,
+      "rate": 0.6739800029851213
+    },
+    {
+      "year": 2023,
+      "minute": 10,
+      "rate": 0.6505189333252918
+    },
+    {
+      "year": 2024,
+      "minute": 10,
+      "rate": 0.643621957853598
+    },
+    {
+      "year": 2025,
+      "minute": 10,
+      "rate": 0.6488718123688639
+    },
+    {
+      "year": 2026,
+      "minute": 10,
+      "rate": 0.6699163249695536
+    },
+    {
+      "year": 2016,
+      "minute": 20,
+      "rate": 0.7737428170539777
+    },
+    {
+      "year": 2017,
+      "minute": 20,
+      "rate": 0.7848402488266186
+    },
+    {
+      "year": 2018,
+      "minute": 20,
+      "rate": 0.7772767280842316
+    },
+    {
+      "year": 2019,
+      "minute": 20,
+      "rate": 0.7626208211015193
+    },
+    {
+      "year": 2020,
+      "minute": 20,
+      "rate": 0.736562938626934
+    },
+    {
+      "year": 2021,
+      "minute": 20,
+      "rate": 0.7742827608296687
+    },
+    {
+      "year": 2022,
+      "minute": 20,
+      "rate": 0.7437422605804713
+    },
+    {
+      "year": 2023,
+      "minute": 20,
+      "rate": 0.7288382921837254
+    },
+    {
+      "year": 2024,
+      "minute": 20,
+      "rate": 0.727559409164238
+    },
+    {
+      "year": 2025,
+      "minute": 20,
+      "rate": 0.741088641643807
+    },
+    {
+      "year": 2026,
+      "minute": 20,
+      "rate": 0.7516891324154916
+    },
+    {
+      "year": 2016,
+      "minute": 30,
+      "rate": 0.8255124050897164
+    },
+    {
+      "year": 2017,
+      "minute": 30,
+      "rate": 0.8160718763314443
+    },
+    {
+      "year": 2018,
+      "minute": 30,
+      "rate": 0.8098789199143438
+    },
+    {
+      "year": 2019,
+      "minute": 30,
+      "rate": 0.7973613977838171
+    },
+    {
+      "year": 2020,
+      "minute": 30,
+      "rate": 0.7793594247731146
+    },
+    {
+      "year": 2021,
+      "minute": 30,
+      "rate": 0.811485555995725
+    },
+    {
+      "year": 2022,
+      "minute": 30,
+      "rate": 0.787857354554259
+    },
+    {
+      "year": 2023,
+      "minute": 30,
+      "rate": 0.794199015240619
+    },
+    {
+      "year": 2024,
+      "minute": 30,
+      "rate": 0.7944549915859317
+    },
+    {
+      "year": 2025,
+      "minute": 30,
+      "rate": 0.8097405311958681
+    },
+    {
+      "year": 2026,
+      "minute": 30,
+      "rate": 0.8018519906243399
+    }
+  ],
+  "sameCalendarWindow20": [
+    {
+      "year": 2016,
+      "n": 4881,
+      "wins": 3845
+    },
+    {
+      "year": 2017,
+      "n": 5143,
+      "wins": 4028
+    },
+    {
+      "year": 2018,
+      "n": 4475,
+      "wins": 3427
+    },
+    {
+      "year": 2019,
+      "n": 9874,
+      "wins": 7618
+    },
+    {
+      "year": 2020,
+      "n": 14546,
+      "wins": 10712
+    },
+    {
+      "year": 2021,
+      "n": 9999,
+      "wins": 7743
+    },
+    {
+      "year": 2022,
+      "n": 16450,
+      "wins": 12267
+    },
+    {
+      "year": 2023,
+      "n": 19487,
+      "wins": 14268
+    },
+    {
+      "year": 2024,
+      "n": 20482,
+      "wins": 15029
+    },
+    {
+      "year": 2025,
+      "n": 20419,
+      "wins": 15042
+    },
+    {
+      "year": 2026,
+      "n": 13888,
+      "wins": 10346
+    }
+  ],
+  "sides20": [
+    {
+      "leader": "Dire",
+      "n": 95023,
+      "wins": 70407
+    },
+    {
+      "leader": "Radiant",
+      "n": 97576,
+      "wins": 73401
+    }
+  ]
+}

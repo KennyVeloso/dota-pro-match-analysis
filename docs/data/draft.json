@@ -1,0 +1,37 @@
+{
+  "eligible": 189441,
+  "testStart": "2024-01-01",
+  "testEnd": "2026-09-13",
+  "testN": 66390,
+  "baselineBrier": 0.24498839970107722,
+  "draftBrier": 0.2447588786594311,
+  "baselineAccuracy": 0.5570115981322489,
+  "draftAccuracy": 0.5619972887483055,
+  "deltaCI": [
+    -0.0006478153427022889,
+    0.00018464280314882823
+  ],
+  "testWeeks": 141,
+  "byYear": [
+    {
+      "year": 2024,
+      "n": 26651,
+      "baselineBrier": 0.2448359276282283,
+      "draftBrier": 0.2451683760845038
+    },
+    {
+      "year": 2025,
+      "n": 26599,
+      "baselineBrier": 0.24595817810876044,
+      "draftBrier": 0.24601930836825744
+    },
+    {
+      "year": 2026,
+      "n": 13140,
+      "baselineBrier": 0.2433345486620765,
+      "draftBrier": 0.241376863004889
+    }
+  ],
+  "metadataRows": 211051,
+  "conflictingEligibleRecords": 0
+}

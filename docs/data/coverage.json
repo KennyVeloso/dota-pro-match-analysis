@@ -1,0 +1,23 @@
+{
+  "10": {
+    "eligible": 201060,
+    "no_verified_clock": 7037,
+    "ended": 340,
+    "tied": 941,
+    "missing_gold_row": 1673
+  },
+  "20": {
+    "eligible": 192599,
+    "ended": 9787,
+    "no_verified_clock": 6605,
+    "tied": 440,
+    "missing_gold_row": 1620
+  },
+  "30": {
+    "eligible": 126404,
+    "ended": 79003,
+    "no_verified_clock": 4242,
+    "tied": 278,
+    "missing_gold_row": 1124
+  }
+}

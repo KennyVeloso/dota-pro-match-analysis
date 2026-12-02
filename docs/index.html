@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#182f33">
+  <meta name="description" content="Explore how often a gold lead translated into a win across eleven seasons of professional Dota 2. An analysis by Kenny Veloso.">
+  <title>Playing from ahead · Kenny Veloso</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to analysis</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="author" href="https://github.com/knyvzx">Kenny Veloso</a>
+      <nav aria-label="Main navigation">
+        <a href="#method">Method</a>
+        <a href="https://github.com/knyvzx/dota-pro-match-analysis">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="hero">
+      <p class="eyebrow">Dota 2 <span aria-hidden="true">/</span> Professional matches, 2016–2026</p>
+      <h1>Playing from ahead</h1>
+      <p class="deck">How often does the team with more gold win, and has that changed over the years?</p>
+    </header>
+    <noscript><p class="notice">Enable JavaScript to explore the chart, or <a href="https://github.com/knyvzx/dota-pro-match-analysis">read the study on GitHub</a>.</p></noscript>
+    <p id="error" class="notice" hidden role="alert"></p>
+    <section class="explorer" aria-labelledby="chart-title">
+      <div class="section-intro">
+        <h2 id="chart-title">The gold lead, year by year</h2>
+        <p id="annual-summary">Choose when to measure the lead and how far apart the teams were.</p>
+      </div>
+      <form class="controls" id="controls">
+        <fieldset>
+          <legend>Game clock</legend>
+          <div class="segmented" id="minute-options">
+            <label><input type="radio" name="minute" value="10"><span>10 min</span></label>
+            <label><input type="radio" name="minute" value="20" checked><span>20 min</span></label>
+            <label><input type="radio" name="minute" value="30"><span>30 min</span></label>
+          </div>
+        </fieldset>
+        <label class="band-control" for="band">Size of gold lead
+          <select id="band"><option value="all">Any lead</option></select>
+        </label>
+        <label id="mix-control" class="mix-control" hidden><input type="checkbox" id="mix"> Compare with a fixed mix of lead sizes</label>
+      </form>
+      <div class="result-grid">
+        <div class="result">
+          <h3>Win rate across all years</h3>
+          <p id="rate" class="rate">—</p>
+          <p id="denominator" class="denominator">Loading match counts…</p>
+          <p id="frequency" class="frequency"></p>
+        </div>
+        <figure class="trend">
+          <figcaption><h3>Win rate by year</h3><span class="legend"><i class="key"></i> Observed <span id="mix-key" hidden><i class="key adjusted"></i> Fixed mix</span></span></figcaption>
+          <div id="plot"></div>
+          <div class="bracket" aria-live="polite">
+            <strong id="point-year"></strong>
+            <span id="point-stats"></span>
+          </div>
+        </figure>
+      </div>
+      <p id="year-note" class="note"></p>
+      <details class="year-detail">
+        <summary>Show yearly match counts</summary>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only" id="table-caption">Yearly results for the selected filters</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Matches</th><th scope="col">Leader wins</th><th scope="col">Win rate</th><th scope="col" id="mix-column" hidden>Fixed mix</th></tr></thead>
+            <tbody id="year-table"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section class="methods" id="method" aria-labelledby="method-title">
+      <div><h2 id="method-title">How the count works</h2></div>
+      <div class="prose">
+        <p>Gold measures a team’s economic advantage. At the selected game time, take the difference between the two teams, identify the leader, then check who won. A lead of 2,000 counts the same whichever side had it.</p>
+        <p id="coverage">Each match counts once per checkpoint. A tied score gives neither side a lead. The game must still be in progress, with the recorded team lead matching the gold difference calculated from player totals at that exact game time.</p>
+        <p id="case-mix">Large leads can be more common in some years. The fixed-mix comparison gives each year the same proportions of small and large leads, using the proportions from all years at that checkpoint. The teams, tournaments and patches can still differ.</p>
+        <div class="source-links">
+          <a href="data/gold-by-year.csv" download>Download yearly results (CSV)</a>
+          <a href="data/match-checkpoints.csv.gz" download>Match checkpoints (CSV.gz)</a>
+          <a href="https://www.kaggle.com/datasets/bwandowando/dota-2-pro-league-matches-2023/data">Kaggle dataset</a>
+          <a href="https://github.com/knyvzx/dota-pro-match-analysis">Analysis code</a>
+        </div>
+      </div>
+    </section>
+    <section class="methods" id="draft" aria-labelledby="draft-title" hidden>
+      <div><h2 id="draft-title">Before the game</h2></div>
+      <div class="prose">
+        <h3>Did the ten hero picks improve the forecast?</h3>
+        <p id="draft-copy"></p>
+        <table class="draft-table">
+          <thead><tr><th scope="col">Pre-game forecast</th><th scope="col">Brier score</th></tr></thead>
+          <tbody id="draft-table"></tbody>
+        </table>
+        <p class="note" id="draft-note"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
