@@ -128,6 +128,17 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
 .game-list td:nth-child(2), .game-list th:nth-child(2) { text-align: left; }
 .game-list a { color: var(--plot); }
 .edition-section > .note { max-width: 53rem; margin-top: .9rem; }
+.replay-check { margin-top: 1.55rem; padding: clamp(1rem, 2.4vw, 1.65rem); background: var(--panel); border: 1px solid var(--border); border-radius: .55rem; }
+.replay-check h3 { font: 600 clamp(1.45rem, 2.5vw, 1.9rem)/1.2 var(--serif); letter-spacing: -.035em; }
+.replay-check > p { max-width: 74ch; margin-top: .65rem; color: var(--secondary); }
+.replay-check strong { color: var(--ink); }
+.replay-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem 1.2rem; margin: 1.1rem 0; padding-block: .8rem; border-block: 1px solid var(--border); }
+.replay-counts dt { color: var(--secondary); font-size: .92rem; }
+.replay-counts dd { margin: .15rem 0 0; color: var(--ink); font: 500 2rem/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+.replay-counts .recovered dd { color: var(--plot); }
+.replay-check .annual-detail { margin-top: .85rem; padding-bottom: 0; }
+.replay-check a { color: var(--plot); }
+.replay-caption { text-align: left; color: var(--quiet); font-size: .88rem; padding-bottom: .4rem; }
 @media (max-width: 760px) {
   .edition-layout { grid-template-columns: 1fr; }
   .edition-intro .edition-stat { margin-top: .85rem; }
@@ -136,6 +147,9 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
   .wrap { width: min(100% - 2.1rem, 67rem); }
 }
 @media (max-width: 480px) {
+  .replay-counts { grid-template-columns: 1fr; gap: .4rem; }
+  .replay-counts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .replay-counts dd { margin: 0; font-size: 1.6rem; }
   .edition-table-wrap { padding: .8rem .65rem .25rem; }
   .edition-table th:first-child { width: 2.75rem; }
   .prize-table .edition-value { grid-template-columns: minmax(0, 1fr) 6.5rem; }

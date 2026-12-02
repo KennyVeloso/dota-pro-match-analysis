@@ -5,7 +5,9 @@ import re
 from html import escape
 from pathlib import Path
 
+from annual_trends import THRESHOLD
 from download import ROOT
+from international import EARLY_WINDOWS, OPENDOTA, VALVE
 
 
 def read_rows(path):
@@ -17,6 +19,55 @@ def value_bar(value, maximum, label):
     width = 100 * value / maximum if maximum else 0
     return (f'<span class="edition-value"><span class="edition-track" aria-hidden="true">'
             f'<span style="width:{width:.2f}%"></span></span><span>{label}</span></span>')
+
+
+def replay_graph(row):
+    return f'https://www.opendota.com/matches/{int(row["match_id"])}/graphs'
+
+
+def replay_evidence(games, editions_by_year, played, checked, confirmed):
+    original = sum(r["gold_source"] == "Kaggle v257" for r in games)
+    incomplete = sum(r["gold_source"] == "Incomplete graph" for r in games)
+    recovered = sorted((r for r in games if r["gold_source"] == "OpenDota"),
+                       key=lambda r: (-int(r["winner_deficit"]), int(r["match_id"])))
+    if not played or len(games) != played or original + len(recovered) != checked or checked + incomplete != played:
+        raise ValueError("Replay sources and championship coverage disagree")
+    additional = sum(r["comeback"] == "1" for r in recovered)
+    if additional:
+        finding = f'The replays account for {additional:,} of the {confirmed:,} confirmed comebacks.'
+    else:
+        finding = f'The replays added no comebacks to the {confirmed:,} already confirmed.'
+    summary = [
+        f'<p>The Kaggle archive lacked a complete gold history for <strong>{played - original:,} of {played:,} '
+        'championship games</strong>. I matched those games to OpenDota replays by match ID. '
+        'I added up the gold for each team’s five players and checked that the difference matched the replay '
+        'graph at every full minute.</p>',
+        '<dl class="replay-counts">',
+        f'  <div><dt>Complete in the archive</dt><dd>{original:,}</dd></div>',
+        f'  <div class="recovered"><dt>Recovered from replays</dt><dd>{len(recovered):,}</dd></div>',
+        f'  <div><dt>Still incomplete</dt><dd>{incomplete:,}</dd></div>',
+        '</dl>',
+        f'<p><strong>Coverage went from {original / played:.1%} to {checked / played:.1%}.</strong> '
+        f'{finding} Games with incomplete records have unknown comeback status.</p>',
+    ]
+    example = []
+    if recovered:
+        largest = recovered[0]
+        example = [
+            f'<p class="note">Among the games I recovered, the largest deficit a winning team faced was <a href="{replay_graph(largest)}">'
+            f'{int(largest["winner_deficit"]):,} gold in {int(largest["year"])}</a>. A major comeback requires '
+            f'a deficit of more than {THRESHOLD:,} gold.</p>'
+        ]
+    rows = []
+    for game in recovered:
+        match, year = int(game["match_id"]), int(game["year"])
+        league = int(editions_by_year[game["year"]]["league_id"])
+        tournament = f"{OPENDOTA}/leagues/{league}/matches" if year in EARLY_WINDOWS else VALVE + str(league)
+        rows.append(f'<tr><td><a href="{tournament}" aria-label="{year} championship match records">{year}</a></td>'
+                    f'<th scope="row"><a href="{replay_graph(game)}" '
+                    f'aria-label="Replay graph for {year} game {match}">{match}</a></th>'
+                    f'<td>{int(game["winner_deficit"]):,} gold</td></tr>')
+    return {"replay-summary": summary, "replay-example": example, "replay-rows": rows}
 
 
 def render(page, editions, games):
@@ -59,11 +110,11 @@ def render(page, editions, games):
     for r in sorted(matches, key=lambda a: int(a["match_id"]), reverse=True):
         winner, opponent = escape(r["winner"]), escape(r["opponent"])
         label = (f"{winner} over {opponent}" if winner and opponent else f'Game {r["match_id"]}')
-        url = f'https://www.opendota.com/matches/{int(r["match_id"])}/graphs'
+        url = replay_graph(r)
         game_rows.append(f'<tr><th scope="row">{r["year"]}</th><td><a href="{url}">{label}</a></td>'
                          f'<td>{int(r["winner_deficit"]):,} gold</td></tr>')
     sections = {"comeback-summary": summary, "prize-summary": prizes, "count-rows": count_rows,
-                "prize-rows": prize_rows, "game-rows": game_rows}
+                "prize-rows": prize_rows, "game-rows": game_rows, **replay_evidence(games, by_year, played, checked, total)}
     for key, lines in sections.items():
         pattern = rf"(?m)^([ ]*)<!-- ti:{key} -->\n[\s\S]*?^\1<!-- /ti:{key} -->"
         def block(match):

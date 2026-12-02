@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore 211,051 professional Dota 2 games, including year-by-year comebacks and prize pools at The International from 2016 to 2026.">
   <title>Dota 2 Competitive Analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=section-order-1">
+  <link rel="stylesheet" href="styles.css?v=replay-review-1">
   <script src="app.js?v=international-1" defer></script>
   <script src="annual.js?v=section-order-1" defer></script>
 </head>
@@ -143,6 +143,7 @@
           <p class="edition-stat">10 <span>confirmed comebacks</span></p>
           <p>I could check the full gold history for <strong>1,706 of 1,726 games</strong>. The highest count was <strong>4 in 2026</strong>.</p>
           <!-- /ti:comeback-summary -->
+          <p class="source-links"><a href="#replay-check">How I checked the missing games</a></p>
         </div>
         <div class="edition-table-wrap">
           <table class="edition-table" id="ti-counts">
@@ -166,6 +167,47 @@
           </table>
         </div>
       </div>
+      <section class="replay-check" id="replay-check" aria-labelledby="replay-title">
+        <h3 id="replay-title">How I checked the missing games</h3>
+        <!-- ti:replay-summary -->
+        <p>The Kaggle archive lacked a complete gold history for <strong>35 of 1,726 championship games</strong>. I matched those games to OpenDota replays by match ID. I added up the gold for each team’s five players and checked that the difference matched the replay graph at every full minute.</p>
+        <dl class="replay-counts">
+          <div><dt>Complete in the archive</dt><dd>1,691</dd></div>
+          <div class="recovered"><dt>Recovered from replays</dt><dd>15</dd></div>
+          <div><dt>Still incomplete</dt><dd>20</dd></div>
+        </dl>
+        <p><strong>Coverage went from 98.0% to 98.8%.</strong> The replays added no comebacks to the 10 already confirmed. Games with incomplete records have unknown comeback status.</p>
+        <!-- /ti:replay-summary -->
+        <details class="annual-detail" id="recovered-games">
+          <summary>Inspect the recovered games and their replay graphs</summary>
+          <!-- ti:replay-example -->
+          <p class="note">Among the games I recovered, the largest deficit a winning team faced was <a href="https://www.opendota.com/matches/3356371427/graphs">6,239 gold in 2017</a>. A major comeback requires a deficit of more than 20,000 gold.</p>
+          <!-- /ti:replay-example -->
+          <table class="game-list">
+            <caption class="replay-caption">Years link to tournament records. Match IDs link to replay graphs.</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Match ID</th><th scope="col">Winner’s largest deficit</th></tr></thead>
+            <tbody>
+              <!-- ti:replay-rows -->
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3356371427/graphs" aria-label="Replay graph for 2017 game 3356371427">3356371427</a></th><td>6,239 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3353901258/graphs" aria-label="Replay graph for 2017 game 3353901258">3353901258</a></th><td>5,318 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4065017593/graphs" aria-label="Replay graph for 2018 game 4065017593">4065017593</a></th><td>3,715 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4062098361/graphs" aria-label="Replay graph for 2018 game 4062098361">4062098361</a></th><td>2,320 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/4664/matches" aria-label="2016 championship match records">2016</a></td><th scope="row"><a href="https://www.opendota.com/matches/2551542175/graphs" aria-label="Replay graph for 2016 game 2551542175">2551542175</a></th><td>1,205 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3367897602/graphs" aria-label="Replay graph for 2017 game 3367897602">3367897602</a></th><td>1,012 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3357885749/graphs" aria-label="Replay graph for 2017 game 3357885749">3357885749</a></th><td>640 gold</td></tr>
+              <tr><td><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=16935" aria-label="2024 championship match records">2024</a></td><th scope="row"><a href="https://www.opendota.com/matches/7930252755/graphs" aria-label="Replay graph for 2024 game 7930252755">7930252755</a></th><td>437 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4061858332/graphs" aria-label="Replay graph for 2018 game 4061858332">4061858332</a></th><td>298 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/9870/matches" aria-label="2018 championship match records">2018</a></td><th scope="row"><a href="https://www.opendota.com/matches/4070423361/graphs" aria-label="Replay graph for 2018 game 4070423361">4070423361</a></th><td>227 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3352140562/graphs" aria-label="Replay graph for 2017 game 3352140562">3352140562</a></th><td>174 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3354058128/graphs" aria-label="Replay graph for 2017 game 3354058128">3354058128</a></th><td>0 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3364162010/graphs" aria-label="Replay graph for 2017 game 3364162010">3364162010</a></th><td>0 gold</td></tr>
+              <tr><td><a href="https://api.opendota.com/api/leagues/5401/matches" aria-label="2017 championship match records">2017</a></td><th scope="row"><a href="https://www.opendota.com/matches/3367983348/graphs" aria-label="Replay graph for 2017 game 3367983348">3367983348</a></th><td>0 gold</td></tr>
+              <tr><td><a href="https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=16935" aria-label="2024 championship match records">2024</a></td><th scope="row"><a href="https://www.opendota.com/matches/7931767717/graphs" aria-label="Replay graph for 2024 game 7931767717">7931767717</a></th><td>0 gold</td></tr>
+              <!-- /ti:replay-rows -->
+            </tbody>
+          </table>
+        </details>
+      </section>
       <details class="annual-detail edition-detail" id="ti-games">
         <summary>See the comeback games and their gold graphs</summary>
         <table class="game-list">
