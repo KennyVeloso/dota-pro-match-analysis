@@ -1,6 +1,7 @@
 import csv
 import gzip
 import json
+import re
 import sys
 import unittest
 from collections import Counter
@@ -47,6 +48,30 @@ class AnnualTrendsTests(unittest.TestCase):
             if row["year"] in games:
                 self.assertEqual((row["series_openers"], row["radiant_wins"]),
                                  (games[row["year"]], wins[row["year"]]))
+
+    def test_dashboard_distinguishes_overall_side_rates_from_series_openers(self):
+        outcomes = Counter()
+        match_ids = set()
+        with gzip.open(DATA / "match-checkpoints.csv.gz", "rt", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                outcomes[row["radiant_win"]] += 1
+                match_ids.add(row["match_id"])
+        total = len(match_ids)
+        self.assertEqual(set(outcomes), {"0", "1"})
+        self.assertEqual(total, sum(outcomes.values()))
+
+        html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        section = html.split('id="starting-side"', 1)[1].split("</section>", 1)[0]
+        visible = " ".join(re.sub(r"<[^>]+>", " ", section).split())
+        self.assertIn(f"across all {total:,} matches", visible)
+        for name, wins in (("Radiant", outcomes["1"]), ("Dire", outcomes["0"])):
+            self.assertIn(f"{name} {wins / total:.1%} {wins:,} wins", visible)
+
+        years = json.loads((DATA / "annual-trends.json").read_text(encoding="utf-8"))["years"]
+        openers = sum(year["series_openers"] for year in years)
+        radiant_wins = sum(year["radiant_wins"] for year in years)
+        self.assertIn(f"{radiant_wins / openers:.1%} of first games in best-of-three series "
+                      f"({radiant_wins:,} of {openers:,})", visible)
 
     def test_published_counts_and_example(self):
         report = json.loads((DATA / "annual-trends.json").read_text(encoding="utf-8"))

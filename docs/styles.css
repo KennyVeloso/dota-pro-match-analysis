@@ -108,6 +108,10 @@ th:first-child,td:first-child { text-align: left; padding-left: 0; }
 .side-metrics dd { margin: 0; font-variant-numeric: tabular-nums; }
 .side-metrics strong { display: block; color: var(--series); font: 500 clamp(1.7rem, 3.3vw, 2.35rem)/1.18 var(--serif); }
 .side-metrics dd span { display: block; margin-top: .16rem; color: var(--secondary); font-size: .875rem; }
+.overall-sides > div:first-child { --series: var(--ochre); }
+.overall-sides > div:last-child { --series: var(--plot); }
+.overall-sides dt::before { display: none; }
+.overall-sides strong { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 .side-history { margin-top: .95rem; }
 .side-history figcaption { font-size: .875rem; color: var(--secondary); }
 .side-plot svg { display: block; width: 100%; cursor: crosshair; }

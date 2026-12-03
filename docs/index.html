@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore 211,051 professional Dota 2 games, including year-by-year comebacks and prize pools at The International from 2016 to 2026.">
   <title>Dota 2 Competitive Analysis · Kenny Veloso</title>
-  <link rel="stylesheet" href="styles.css?v=draft-sides-1">
+  <link rel="stylesheet" href="styles.css?v=overall-sides-1">
   <script src="app.js?v=draft-sides-1" defer></script>
   <script src="annual.js?v=section-order-1" defer></script>
 </head>
@@ -253,16 +253,21 @@
         <section class="annual-panel" id="starting-side" aria-labelledby="side-title">
           <div>
             <h2 id="side-title">Did one starting side win more?</h2>
-            <p class="annual-stat">50.4% <span>won by Radiant</span></p>
-            <p class="annual-copy">Radiant starts in the lower-left corner of the map and Dire in the upper-right. Radiant won 26,692 of 52,924 opening games in best-of-three series, where the first team to win twice takes the series.</p>
+            <p class="annual-copy" id="overall-side-sample">Win rates across all <strong>211,051 matches</strong></p>
+            <dl class="side-metrics overall-sides" aria-labelledby="overall-side-sample">
+              <div><dt>Radiant</dt><dd><strong>51.2%</strong><span>108,108 wins</span></dd></div>
+              <div><dt>Dire</dt><dd><strong>48.8%</strong><span>102,943 wins</span></dd></div>
+            </dl>
+            <p class="annual-copy">Radiant starts in the lower-left corner of the map and Dire in the upper-right.</p>
           </div>
           <figure>
-            <figcaption>Opening games won by Radiant</figcaption>
+            <figcaption>Radiant’s opening-game win rate by year</figcaption>
+            <p class="note">Across all years, Radiant won <strong>50.4%</strong> of first games in best-of-three series (26,692 of 52,924).</p>
             <div class="annual-plot" id="side-plot"></div>
             <p class="annual-reading" id="side-reading">Teams starting in the lower-left corner won more opening games each year from 2017 to 2021. Teams starting in the upper-right corner won more from 2022 to 2024.</p>
           </figure>
           <div class="annual-tools">
-            <label class="band-control" id="trend-year-control" hidden>Year for starting sides and comebacks
+            <label class="band-control" id="trend-year-control" hidden>Year for opening games and comebacks
               <select id="trend-year"></select>
             </label>
             <span class="sr-only" role="status" id="annual-update"></span>
